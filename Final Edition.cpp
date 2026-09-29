@@ -1,31 +1,219 @@
+/*
+Ziad 20250260 ->> 1,5,9,13
+Abdelrahman Ahmed Morsu Kamel 20250350  ->> 2,6,10,14
+Youssef 20250769 ->>3,7,11,15
+Abdelrahman 20251230 ->>4,8,12,16
+ */
+
 #include <iostream>
 using namespace std;
 #include "Image_Class.h"
+#include <filesystem>
 #include <bits/stdc++.h>
 
-
-void grayscale_luminance();
-void grayscale_average();
-void horizontal_flip();
-void vertical_flip();
-
-// Filter 1: Black and White thresholding
+// Function Declarations
+void invert_image(Image& image);
+void dark_light(Image& image);
+void grayscale_luminance(Image& image);
+void grayscale_average(Image& image);
+void horizontal_flip(Image& image);
+void vertical_flip(Image& image);
 void BlackAndWhiteFilter(Image &image);
-
-// Rotation by 270 degrees
 void rotate270(Image &image);
-
-// Rotation by 90 degrees
 void rotate90(Image &image);
-
-// Rotation by 180 degrees
 void rotate180(Image &image);
-
-
-// Free degree rotation
 void rotateFreely(Image &image);
+void RotateFilter(Image &image);
+void image_imformation(Image &image, string file);
+void filters_menu();
 
-// Filter 2 dispatcher: handles degree selection and invokes corresponding rotation function
+// Helper function to check if file extension is valid
+bool isValidExtension(const string& filename) {
+    string ext = "";
+    size_t dot_pos = filename.find_last_of('.');
+    if (dot_pos != string::npos) {
+        ext = filename.substr(dot_pos);
+        for (char &c : ext) c = tolower(c); // Convert extension to lowercase
+    }
+    return (ext == ".jpg" || ext == ".jpeg" || ext == ".bmp" || ext == ".png" || ext == ".tga");
+}
+
+// Function to handle loading an image
+bool loadImage(Image*& image, string& currentFilename) {
+    string filename;
+    cout << "Enter the image name: ";
+    cin >> filename;
+
+    if (!filesystem::exists(filename) || !filesystem::is_regular_file(filename)) {
+        cout << "Error: File '" << filename << "' does not exist!\n";
+        return false;
+    }
+    if (!isValidExtension(filename)) {
+        cout << "Error: Invalid file extension! Supported: .jpg, .bmp, .png, .tga\n";
+        return false;
+    }
+
+    try {
+        if (image != nullptr) {
+            delete image;
+        }
+        image = new Image(filename);
+        currentFilename = filename;
+        cout << "Image loaded successfully!\n";
+        return true;
+    } catch (...) {
+        cout << "Error loading image file!\n";
+        return false;
+    }
+}
+
+// Function to handle saving an image
+void saveImageWorkflow(Image& image, string& currentFilename, bool& modified) {
+    cout << "Do you want to save in the same file (" << currentFilename << ")? (y/n): ";
+    char choice;
+    cin >> choice;
+
+    string saveFilename = currentFilename;
+    if (choice == 'n' || choice == 'N') {
+        cout << "Enter new filename (with extension .jpg, .bmp, .png, .tga): ";
+        cin >> saveFilename;
+        while (!isValidExtension(saveFilename)) {
+            cout << "Invalid extension! Please enter a filename ending with .jpg, .bmp, .png, or .tga: ";
+            cin >> saveFilename;
+        }
+    }
+    try {
+        image.saveImage(saveFilename);
+        currentFilename = saveFilename;
+        modified = false;
+        cout << "Image saved successfully as '" << saveFilename << "'!\n";
+    } catch (...) {
+        cout << "Error saving image!\n";
+    }
+}
+
+// Prompt user to save if image was modified
+void checkAndSavePrompt(Image& image, string& currentFilename, bool& modified) {
+    if (modified) {
+        cout << "You have unsaved changes! Do you want to save before proceeding? (y/n): ";
+        char choice;
+        cin >> choice;
+        if (choice == 'y' || choice == 'Y') {
+            saveImageWorkflow(image, currentFilename, modified);
+        }
+    }
+}
+
+int main() {
+    Image* currentImage = nullptr;
+    string currentFilename = "";
+    bool modified = false;
+
+    cout << "=========== Welcome to Image Editor ===========\n";
+
+    // Step 1: Initial load
+    while (!loadImage(currentImage, currentFilename)) {
+        cout << "Please try loading a valid image file.\n";
+    }
+
+    // Main program menu loop
+    while (true) {
+        filters_menu();
+        int option;
+        cout << "Enter choice: ";
+        if (!(cin >> option)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid input! Please enter a number.\n";
+            continue;
+        }
+
+        switch (option) {
+            case 0: { // Load a new image
+                checkAndSavePrompt(*currentImage, currentFilename, modified);
+                if (loadImage(currentImage, currentFilename)) {
+                    modified = false;
+                }
+                break;
+            }
+            case 1: { // Filter 1: Grayscale
+                cout << "Select Grayscale Method:\n(1) Luminance\n(2) Average\nChoice: ";
+                int sub;
+                cin >> sub;
+                if (sub == 1) grayscale_luminance(*currentImage);
+                else grayscale_average(*currentImage);
+                modified = true;
+                cout << "Grayscale filter applied successfully!\n";
+                break;
+            }
+            case 2: { // Filter 2: Black and White
+                BlackAndWhiteFilter(*currentImage);
+                modified = true;
+                cout << "Black and White filter applied successfully!\n";
+                break;
+            }
+            case 3: { // Filter 3: Invert Image
+                invert_image(*currentImage);
+                modified = true;
+                cout << "Invert filter applied successfully!\n";
+                break;
+            }
+            case 4: { // Filter 4: Frame (Placeholder / Expansion)
+                cout << "Filter 4 (Frame) is selected.\n";
+                // Add your frame filter logic here
+                modified = true;
+                break;
+            }
+            case 5: { // Filter 5: Flip Image
+                cout << "Select Flip direction:\n(1) Horizontal\n(2) Vertical\nChoice: ";
+                int sub;
+                cin >> sub;
+                if (sub == 1) horizontal_flip(*currentImage);
+                else vertical_flip(*currentImage);
+                modified = true;
+                cout << "Flip filter applied successfully!\n";
+                break;
+            }
+            case 6: { // Filter 6: Rotate Image
+                RotateFilter(*currentImage);
+                modified = true;
+                cout << "Rotation applied successfully!\n";
+                break;
+            }
+            case 7: { // Filter 7: Darken and Lighten Image
+                cout << "Do you want to lighten the image? (yes/no): ";
+                dark_light(*currentImage);
+                modified = true;
+                cout << "Darken/Lighten filter applied successfully!\n";
+                break;
+            }
+            case 8: { // Filter 8: Resizing Images (Placeholder / Expansion)
+                cout << "Filter 8 (Resizing) is selected.\n";
+                // Add your resizing logic here
+                modified = true;
+                break;
+            }
+            case 9: { // Save Image
+                saveImageWorkflow(*currentImage, currentFilename, modified);
+                break;
+            }
+            case 10: { // Exit
+                checkAndSavePrompt(*currentImage, currentFilename, modified);
+                cout << "Exiting program. Goodbye!\n";
+                if (currentImage != nullptr) delete currentImage;
+                return 0;
+            }
+            default:
+                cout << "Invalid option! Please select between 0 and 10.\n";
+                break;
+        }
+    }
+
+    return 0;
+}
+
+// ---------------- Filter Implementations ----------------
+
 void RotateFilter(Image &image) {
     cout << "Which degree do you want: /90/ /180/ /270/ \nor FREELY: ";
     string deg;
@@ -37,50 +225,75 @@ void RotateFilter(Image &image) {
         rotate90(image);
     } else if (deg == "180") {
         rotate180(image);
-    } else if (deg == "FREELY") {
+    } else if (deg == "FREELY" || deg == "freely") {
         rotateFreely(image);
+    } else {
+        cout << "Invalid choice!\n";
     }
 }
 
-int main() {
-    cout << "Pls enter colored image name : ";
-    string filename;
-    cin >> filename;
-    Image image(filename);
-
-    cout << "\n pls choose the filter: \n";
-    cout << "Filter1 /Black and white/: \n";
-    cout << "Filter2 /Rotate it/: \n"; // user should use the degree
-    string s;
-    cin >> s; // Filter1 Filter2
-
-    if (s == "Filter1") {
-        BlackAndWhiteFilter(image);
-    } else if (s == "Filter2") {
-        RotateFilter(image);
-    }
-
-    cout << "Pls enter image name to store new image\n";
-    cout << "and specify extension .jpg, .bmp, .png, .tga: ";
-
-    cin >> filename;
-    image.saveImage(filename);
-
-    return 0;
+void image_imformation(Image &image, string file) {
+    cout << "File: " << file << '\n';
+    cout << "Image height: " << image.height << " px" << '\n';
+    cout << "Image width: " << image.width << " px" << '\n';
 }
+
+void filters_menu() {
+    cout << "\n================ Filters Menu ================\n";
+    cout << "(0) Load a new image\n";
+    cout << "(1) Filter 1: Grayscale Conversion\n";
+    cout << "(2) Filter 2: Black and White\n";
+    cout << "(3) Filter 3: Invert Image\n";
+    cout << "(4) Filter 4: Adding a Frame to the Picture\n";
+    cout << "(5) Filter 5: Flip Image\n";
+    cout << "(6) Filter 6: Rotate Image\n";
+    cout << "(7) Filter 7: Darken and Lighten Image\n";
+    cout << "(8) Filter 8: Resizing Images\n";
+    cout << "(9) Save the image\n";
+    cout << "(10) Exit\n";
+    cout << "==============================================\n";
+}
+
+void dark_light(Image& image) {
+    string option;
+    cin >> option;
+    for (int i = 0; i < image.width; i++) {
+        for (int j = 0; j < image.height; j++) {
+            for (int k = 0; k < 3; k++) {
+                if (option == "yes" || option == "Yes") {
+                    int val = 1.5 * image(i, j, k);
+                    image(i, j, k) = min(255, val);
+                } else {
+                    int val = 0.5 * image(i, j, k);
+                    image(i, j, k) = image(i, j, k) - val;
+                }
+            }
+        }
+    }
+}
+
+void invert_image(Image& image) {
+    for (int i = 0; i < image.width; i++) {
+        for (int j = 0; j < image.height; j++) {
+            image(i, j, 0) = 255 - image(i, j, 0);
+            image(i, j, 1) = 255 - image(i, j, 1);
+            image(i, j, 2) = 255 - image(i, j, 2);
+        }
+    }
+}
+
 void BlackAndWhiteFilter(Image &image) {
     for (int i = 0; i < image.width; ++i) {
         for (int j = 0; j < image.height; ++j) {
-            unsigned int avg = 0; // Initialize average value
+            unsigned int avg = 0;
             for (int k = 0; k < 3; ++k) {
-                avg += image(i, j, k); // Accumulate pixel values
+                avg += image(i, j, k);
             }
 
-            avg /= 3; // Calculate average
+            avg /= 3;
             if (avg > 128) avg = 255;
             else avg = 0;
 
-            // Set all channels to the average value
             for (int l = 0; l < 3; ++l) {
                 image(i, j, l) = avg;
             }
@@ -133,37 +346,31 @@ void rotate180(Image &image) {
 
 void rotateFreely(Image &image) {
     constexpr double PI = 3.14159265358979323846;
-    double alpha;
+    double theta;
     cout << "Enter the degree: ";
-    cin >> alpha;
+    cin >> theta;
 
-    double rad = alpha * (PI / 180.0);
+    double rad = theta * (PI / 180.0);
     int dim = ceil(sqrt(image.width * image.width + image.height * image.height));
 
-    // Image centers
     double srcCenterX = image.width / 2.0;
     double srcCenterY = image.height / 2.0;
     double dstCenter = dim / 2.0;
     Image rotated(dim, dim);
 
-    // Inverse Mapping Loop: Iterate over DESTINATION canvas pixels
     for (int dstY = 0; dstY < dim; dstY++) {
         for (int dstX = 0; dstX < dim; dstX++) {
-            // Shift destination point to center origin
             double x = dstX - dstCenter;
             double y = dstY - dstCenter;
 
-            // Apply inverse rotation matrix to find corresponding source point
             int srcX = round(x * cos(rad) - y * sin(rad) + srcCenterX);
             int srcY = round(x * sin(rad) + y * cos(rad) + srcCenterY);
 
-            // Check if source point lies within original image bounds
             if (srcX >= 0 && srcX < image.width && srcY >= 0 && srcY < image.height) {
                 rotated.setPixel(dstY, dstX, 0, image.getPixel(srcY, srcX, 0));
                 rotated.setPixel(dstY, dstX, 1, image.getPixel(srcY, srcX, 1));
                 rotated.setPixel(dstY, dstX, 2, image.getPixel(srcY, srcX, 2));
             } else {
-                // Background color for pixels outside original frame
                 rotated.setPixel(dstY, dstX, 0, 0);
                 rotated.setPixel(dstY, dstX, 1, 0);
                 rotated.setPixel(dstY, dstX, 2, 0);
@@ -172,28 +379,27 @@ void rotateFreely(Image &image) {
     }
     image = rotated;
 }
+
 void grayscale_luminance(Image &image) {
     for (int i = 0; i < image.width; i++) {
-        for (int j = 0; j < image.height ; j++) {
+        for (int j = 0; j < image.height; j++) {
             int gray = 0.2126 * image(i, j, 0) + 0.7152 * image(i, j, 1) + 0.0722 * image(i, j, 2);
             for (int x = 0; x < 3; x++) {
                 image(i, j, x) = gray;
             }
         }
     }
-    image.saveImage("output.jpg");
 }
 
 void grayscale_average(Image &image) {
     for (int i = 0; i < image.width; i++) {
-        for (int j = 0; j < image.height ; j++) {
+        for (int j = 0; j < image.height; j++) {
             int gray = (image(i, j, 0) + image(i, j, 1) + image(i, j, 2)) / 3;
             for (int x = 0; x < 3; x++) {
                 image(i, j, x) = gray;
             }
         }
     }
-    image.saveImage("output.jpg");
 }
 
 void horizontal_flip(Image &image) {
@@ -205,8 +411,9 @@ void horizontal_flip(Image &image) {
             }
         }
     }
-    new_image.saveImage("H_flipped.jpg");
+    image = new_image;
 }
+
 void vertical_flip(Image &image) {
     Image new_image(image.width, image.height);
     for (int i = 0; i < image.width; i++) {
@@ -216,5 +423,5 @@ void vertical_flip(Image &image) {
             }
         }
     }
-    new_image.saveImage("V_flipped.jpg");
+    image = new_image;
 }
