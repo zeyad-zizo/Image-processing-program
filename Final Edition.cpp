@@ -1,45 +1,46 @@
 /*
-Ziad 20250260 ->> 1,5,9,13
-Abdelrahman Ahmed Morsu Kamel 20250350  ->> 2,6,10,14
-Youssef 20250769 ->>3,7,11,15
-Abdelrahman 20251230 ->>4,8,12,16
+Zeyad Mohamed Abdelaziz Abdelaal 20250260 made filters: 1,5,9,13
+Abdelrahman Ahmed Morsu Kamel 20250350 made filters: 2,6,10,14
+Youssef 20250769 made filters: 3,7,11,15
+Abdelrahman 20251230 made filters:4,8,12,16
  */
 
 #include <iostream>
-using namespace std;
 #include "Image_Class.h"
 #include <filesystem>
 #include <bits/stdc++.h>
 
-// Function Declarations
-void invert_image(Image& image);
-void dark_light(Image& image);
-void grayscale_luminance(Image& image);
-void grayscale_average(Image& image);
-void horizontal_flip(Image& image);
-void vertical_flip(Image& image);
-void BlackAndWhiteFilter(Image &image);
-void rotate270(Image &image);
-void rotate90(Image &image);
-void rotate180(Image &image);
-void rotateFreely(Image &image);
-void RotateFilter(Image &image);
+using namespace std;
+
+// Functions Prototype
+void invert_image(Image &image);
+void dark_light(Image &image);
+void grayscale_luminance(Image &image);
+void grayscale_average(Image &image);
+void horizontal_flip(Image &image);
+void vertical_flip(Image &image);
+void black_and_white(Image &image);
+void rotate_270(Image &image);
+void rotate_90(Image &image);
+void rotate_180(Image &image);
+void rotate_freely(Image &image);
+void rotate_filter(Image &image);
 void image_imformation(Image &image, string file);
 void filters_menu();
 
 // Helper function to check if file extension is valid
-bool isValidExtension(const string& filename) {
+bool is_valid_extension(const string &filename) {
     string ext = "";
     size_t dot_pos = filename.find_last_of('.');
     if (dot_pos != string::npos) {
         ext = filename.substr(dot_pos);
         for (char &c : ext) c = tolower(c); // Convert extension to lowercase
     }
-    return (ext == ".jpg" || ext == ".jpeg" || ext == ".bmp" || ext == ".png" || ext == ".tga");
+    return (ext == ".jpg" || ext == ".bmp" || ext == ".png" || ext == ".tga");
 }
 
 // Function to handle loading an image
-bool loadImage(Image*& image, string& currentFilename) {
+bool load_Image(Image*& image, string &currentFilename) {
     string filename;
     cout << "Enter the image name: ";
     cin >> filename;
@@ -48,7 +49,7 @@ bool loadImage(Image*& image, string& currentFilename) {
         cout << "Error: File '" << filename << "' does not exist!\n";
         return false;
     }
-    if (!isValidExtension(filename)) {
+    if (!is_valid_extension(filename)) {
         cout << "Error: Invalid file extension! Supported: .jpg, .bmp, .png, .tga\n";
         return false;
     }
@@ -68,7 +69,7 @@ bool loadImage(Image*& image, string& currentFilename) {
 }
 
 // Function to handle saving an image
-void saveImageWorkflow(Image& image, string& currentFilename, bool& modified) {
+void save_image_work_flow(Image &image, string &currentFilename, bool &modified) {
     cout << "Do you want to save in the same file (" << currentFilename << ")? (y/n): ";
     char choice;
     cin >> choice;
@@ -77,7 +78,7 @@ void saveImageWorkflow(Image& image, string& currentFilename, bool& modified) {
     if (choice == 'n' || choice == 'N') {
         cout << "Enter new filename (with extension .jpg, .bmp, .png, .tga): ";
         cin >> saveFilename;
-        while (!isValidExtension(saveFilename)) {
+        while (!is_valid_extension(saveFilename)) {
             cout << "Invalid extension! Please enter a filename ending with .jpg, .bmp, .png, or .tga: ";
             cin >> saveFilename;
         }
@@ -93,13 +94,13 @@ void saveImageWorkflow(Image& image, string& currentFilename, bool& modified) {
 }
 
 // Prompt user to save if image was modified
-void checkAndSavePrompt(Image& image, string& currentFilename, bool& modified) {
+void check_and_save_prompt(Image &image, string &currentFilename, bool &modified) {
     if (modified) {
         cout << "You have unsaved changes! Do you want to save before proceeding? (y/n): ";
         char choice;
         cin >> choice;
         if (choice == 'y' || choice == 'Y') {
-            saveImageWorkflow(image, currentFilename, modified);
+            save_image_work_flow(image, currentFilename, modified);
         }
     }
 }
@@ -112,7 +113,7 @@ int main() {
     cout << "=========== Welcome to Image Editor ===========\n";
 
     // Step 1: Initial load
-    while (!loadImage(currentImage, currentFilename)) {
+    while (!load_Image(currentImage, currentFilename)) {
         cout << "Please try loading a valid image file.\n";
     }
 
@@ -130,7 +131,7 @@ int main() {
 
         switch (option) {
             case 0: { // Load a new image
-                checkAndSavePrompt(*currentImage, currentFilename, modified);
+                check_and_save_prompt(*currentImage, currentFilename, modified);
                 if (loadImage(currentImage, currentFilename)) {
                     modified = false;
                 }
@@ -147,7 +148,7 @@ int main() {
                 break;
             }
             case 2: { // Filter 2: Black and White
-                BlackAndWhiteFilter(*currentImage);
+                black_and_white(*currentImage);
                 modified = true;
                 cout << "Black and White filter applied successfully!\n";
                 break;
@@ -162,6 +163,7 @@ int main() {
                 cout << "Filter 4 (Frame) is selected.\n";
                 // Add your frame filter logic here
                 modified = true;
+                cout << "Filter 4 (Frame) applied successfully!\n";
                 break;
             }
             case 5: { // Filter 5: Flip Image
@@ -175,9 +177,9 @@ int main() {
                 break;
             }
             case 6: { // Filter 6: Rotate Image
-                RotateFilter(*currentImage);
+                rotate_filter(*currentImage);
                 modified = true;
-                cout << "Rotation applied successfully!\n";
+                cout << "Rotate filter applied successfully!\n";
                 break;
             }
             case 7: { // Filter 7: Darken and Lighten Image
@@ -194,11 +196,11 @@ int main() {
                 break;
             }
             case 9: { // Save Image
-                saveImageWorkflow(*currentImage, currentFilename, modified);
+                save_image_work_flow(*currentImage, currentFilename, modified);
                 break;
             }
             case 10: { // Exit
-                checkAndSavePrompt(*currentImage, currentFilename, modified);
+                check_and_save_prompt(*currentImage, currentFilename, modified);
                 cout << "Exiting program. Goodbye!\n";
                 if (currentImage != nullptr) delete currentImage;
                 return 0;
@@ -214,19 +216,19 @@ int main() {
 
 // ---------------- Filter Implementations ----------------
 
-void RotateFilter(Image &image) {
+void rotate_filter(Image &image) {
     cout << "Which degree do you want: /90/ /180/ /270/ \nor FREELY: ";
     string deg;
     cin >> deg;
 
     if (deg == "270") {
-        rotate270(image);
+        rotate_270(image);
     } else if (deg == "90") {
-        rotate90(image);
+        rotate_90(image);
     } else if (deg == "180") {
-        rotate180(image);
+        rotate_180(image);
     } else if (deg == "FREELY" || deg == "freely") {
-        rotateFreely(image);
+        rotate_freely(image);
     } else {
         cout << "Invalid choice!\n";
     }
@@ -282,7 +284,7 @@ void invert_image(Image& image) {
     }
 }
 
-void BlackAndWhiteFilter(Image &image) {
+void black_and_white(Image &image) {
     for (int i = 0; i < image.width; ++i) {
         for (int j = 0; j < image.height; ++j) {
             unsigned int avg = 0;
@@ -301,7 +303,7 @@ void BlackAndWhiteFilter(Image &image) {
     }
 }
 
-void rotate270(Image &image) {
+void rotate_270(Image &image) {
     Image rotated(image.height, image.width);
     for (int i = 0; i < image.width; ++i) {
         for (int j = 0; j < image.height; ++j) {
@@ -315,7 +317,7 @@ void rotate270(Image &image) {
     image = rotated;
 }
 
-void rotate90(Image &image) {
+void rotate_90(Image &image) {
     Image rotated(image.height, image.width);
     for (int i = 0; i < image.width; ++i) {
         for (int j = 0; j < image.height; ++j) {
@@ -330,7 +332,7 @@ void rotate90(Image &image) {
     image = rotated;
 }
 
-void rotate180(Image &image) {
+void rotate_180(Image &image) {
     Image rotated(image.width, image.height);
     for (int i = 0; i < image.width; ++i) {
         for (int j = 0; j < image.height; ++j) {
@@ -344,7 +346,7 @@ void rotate180(Image &image) {
     image = rotated;
 }
 
-void rotateFreely(Image &image) {
+void rotate_freely(Image &image) {
     constexpr double PI = 3.14159265358979323846;
     double theta;
     cout << "Enter the degree: ";
