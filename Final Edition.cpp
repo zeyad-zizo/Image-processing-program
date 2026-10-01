@@ -133,7 +133,7 @@ int main() {
         switch (option) {
             case 0: { // Load a new image
                 check_and_save_prompt(*currentImage, currentFilename, modified);
-                if (loadImage(currentImage, currentFilename)) {
+                if (load_Image(currentImage, currentFilename)) {
                     modified = false;
                 }
                 break;
