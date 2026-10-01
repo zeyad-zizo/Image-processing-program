@@ -1,8 +1,9 @@
 /*
-Zeyad Mohamed Abdelaziz Abdelaal 20250260 made filters: 1,5,9,13
-Abdelrahman Ahmed Morsu Kamel 20250350 made filters: 2,6,10,14
-Youssef 20250769 made filters: 3,7,11,15
-Abdelrahman 20251230 made filters:4,8,12,16
+section: 
+Name: Zeyad Mohamed Abdelaziz Abdelaal | ID: 20250260 | made filters: 1,5,9,13
+Name: Abdelrahman Ahmed Morsu Kamel    | ID: 20250350 | made filters: 2,6,10,14
+Name: Youssef                          | ID: 20250769 | made filters: 3,7,11,15
+Name: Abdelrahman                      | ID: 20251230 | made filters:4,8,12,16
  */
 
 #include <iostream>
@@ -25,7 +26,7 @@ void rotate_90(Image &image);
 void rotate_180(Image &image);
 void rotate_freely(Image &image);
 void rotate_filter(Image &image);
-void image_imformation(Image &image, string file);
+void image_information(Image &image, string file);
 void filters_menu();
 
 // Helper function to check if file extension is valid
@@ -234,7 +235,7 @@ void rotate_filter(Image &image) {
     }
 }
 
-void image_imformation(Image &image, string file) {
+void image_information(Image &image, string file) {
     cout << "File: " << file << '\n';
     cout << "Image height: " << image.height << " px" << '\n';
     cout << "Image width: " << image.width << " px" << '\n';
