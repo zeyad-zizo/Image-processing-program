@@ -21,6 +21,7 @@ void  old_tv(Image &image);
 void crop_image(Image &image);
 void invert_image(Image &image);
 void dark_light(Image &image);
+void purple_filter(Image &image);
 void grayscale_luminance(Image &image);
 void grayscale_average(Image &image);
 void horizontal_flip(Image &image);
@@ -237,6 +238,11 @@ int main() {
                 cout << "croped filter applied successfully!\n";
                 break;
             }
+            case 15:{
+                purple_filter(*currentImage);
+                modified = true;
+                cout << "purple filter applied successfully!\n";
+            }
             case 12: { // Save Image
                 save_image_work_flow(*currentImage, currentFilename, modified);
                 break;
@@ -389,6 +395,7 @@ void filters_menu() {
     cout << "(9)  Filter 9: Detect Image Edges\n";//filter 10
     cout<<  "(10) Filter 10: Old Den Den Mushi (televisions)\n";//filter 14
     cout << "(11) Filter 11: Crop Image\n";//filter 11
+    cout << "(15) Filter 15: Purple Filter (Wano Night)\n";//filter 15
     cout << "(12) Save the image\n";
     cout << "(13) Exit\n";
     cout << "==============================================\n";
@@ -446,6 +453,23 @@ void invert_image(Image& image) {
      image = cropped;
  }
 
+
+void purple_filter(Image &image){
+ for (int i = 0 ; i < image.width; i++) {
+  for (int j = 0 ; j < image.height; j++) {
+   int r = image(i, j ,0);
+   int g = image(i, j, 1);
+   int b = image(i, j, 2);
+   int newr = min(255 ,50+r) ;
+   int newg = g * 0.5 ;
+   int newb = min(255, b + 50) ;
+   image(i, j, 0) = newr;
+   image(i, j, 1) = newg;
+   image(i, j, 2) = newb;
+  }
+ }
+
+}
 
 void black_and_white(Image &image) {
     for (int i = 0; i < image.width; ++i) {
