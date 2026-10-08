@@ -3,7 +3,7 @@ section: S31, S32
 Name: Zeyad Mohamed Abdelaziz Abdelaal | ID: 20250260 | made filters: 1,5,9,13
 Name: Abdelrahman Ahmed Morsu Kamel    | ID: 20250350 | made filters: 2,6,10,14
 Name: Youssef Sameh Abdelsamad tawfiq  | ID: 20250769 | made filters: 3,7,11,15
-Name: Abdelrahman Adel Abdeletawab Ali  | ID: 20251230 | made filters:4,8,12,16
+Name: Abdelrahman Adel Abdeletawab Ali | ID: 20251230 | made filters:4,8,12,16
  */
 #include <iostream>
 #include "image_Class.h"
@@ -108,6 +108,7 @@ void check_and_save_prompt(Image &image, string &currentFilename, bool &modified
 }
 
 int main() {
+    cout << "Current Path: " << filesystem::current_path() << "\n";
     Image* currentImage = nullptr;
     string currentFilename = "";
     bool modified = false;

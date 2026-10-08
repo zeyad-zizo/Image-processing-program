@@ -3,13 +3,21 @@ section: S5, S6
 Name: Zeyad Mohamed Abdelaziz Abdelaal | ID: 20250260 | made filters: 1,5,9,13
 Name: Abdelrahman Ahmed Morsy Kamel    | ID: 20250350 | made filters: 2,6,10,14
 Name: Youssef Sameh Abdelsamad tawfiq  | ID: 20250769 | made filters: 3,7,11,15
-Name: Abdelrahman Adel Abdeletawab Ali  | ID: 20251230 | made filters:4,8,12,16
+Name: Abdelrahman Adel Abdeletawab Ali | ID: 20251230 | made filters:4,8,12,16
  */
 #include <iostream>
 #include "Image_Class.h"
 #include <filesystem>
 #include <bits/stdc++.h>
 using namespace std;
+// Zeyad's functions
+void grayscale_luminance(Image &image);
+void grayscale_average(Image &image);
+void horizontal_flip(Image &image);
+void vertical_flip(Image &image);
+void merge_with_resize(Image &image);
+void merge_with_crop(Image &image) ;
+
 // p1 Functions Prototype by abdo
 void simpleframe(Image& img); //filter 4
 void fancyframe(Image& img);  //filter 4
@@ -24,10 +32,6 @@ void crop_image(Image &image);
 void invert_image(Image &image);
 void dark_light(Image &image);
 void purple_filter(Image &image);
-void grayscale_luminance(Image &image);
-void grayscale_average(Image &image);
-void horizontal_flip(Image &image);
-void vertical_flip(Image &image);
 void black_and_white(Image &image);
 void rotate_270(Image &image);
 void rotate_90(Image &image);
@@ -122,6 +126,26 @@ void check_and_save_prompt(Image &image, string &currentFilename, bool &modified
     }
 }
 
+void filters_menu() {
+    cout << "\n================ Filters Menu ================\n";
+    cout << "(0)  Load a new image\n";
+    cout << "(1)  Filter 1:  Grayscale Conversion\n";
+    cout << "(2)  Filter 2:  Black and White\n";
+    cout << "(3)  Filter 3:  Invert Image\n";
+    cout << "(4)  Filter 4:  Adding a Frame to the Picture\n";
+    cout << "(5)  Filter 5:  Flip Image\n";
+    cout << "(6)  Filter 6:  Rotate Image\n";
+    cout << "(7)  Filter 7:  Darken and Lighten Image\n";
+    cout << "(8)  Filter 8:  Resizing Images\n";
+    cout << "(9)  Filter 9:  Detect Image Edges\n";
+    cout<<  "(10) Filter 10: Old Den Den Mushi (televisions)\n";
+    cout << "(11) Filter 11: Crop Image\n";
+    cout << "(12) Filter 12: Purple Filter (Wano Night)\n";
+    cout << "(13) Filter 13: Merge Filter\n";
+    cout << "(14) Save the image\n";
+    cout << "(15) Exit\n";
+    cout << "==============================================\n";
+}
 int main() {
     Image* currentImage = nullptr;
     string currentFilename = "";
@@ -200,14 +224,14 @@ int main() {
                 if (sub == 1) horizontal_flip(*currentImage);
                 else vertical_flip(*currentImage);
                 modified = true;
-                cout << "Flip filter applied successfully!\n";
+                cout << "Flip Image filter applied successfully!\n";
                 break;
             }
             case 6: { // Filter 6: Rotate Image
                 rotate_filter(*currentImage,applied);
                 modified = true;
                     if (applied)
-                cout << "Rotate filter applied successfully!\n";
+                cout << "Rotate Image filter applied successfully!\n";
                 break;
             }
             case 7: { // Filter 7: Darken and Lighten Image
@@ -220,37 +244,48 @@ int main() {
                 cout << "Filter 8 (Resizing) is selected.\n";
                 resize_image(*currentImage);
                 modified = true;
+                cout << "Resize Image filter applied successfully!\n";
                 break;
             }
-                case 9: { // Save Image
-                save_image_work_flow(*currentImage, currentFilename, modified);
-                break;
-            }
-            case 50: {//Filter 10(in assignment): detect image edge
+            case 9: {// Filter 9: Detect Image Edge
                 detect_imageedges(*currentImage);
-                cout<<"Detect ImageEdges filter applied successfully!\n";
+                cout<<"Detect Image Edges filter applied successfully!\n";
                 modified = true;
                 break;
             }
-                        case 10: { // Exit
-                check_and_save_prompt(*currentImage, currentFilename, modified);
-                cout << "Exiting program. Goodbye!\n";
-                if (currentImage != nullptr) delete currentImage;
-                return 0;
-            }
-            case 51: {
-                  old_tv(*currentImage);
+            case 10: { // Filter 10: Old Den Den Mushi (televisions)
+                old_tv(*currentImage);
                 cout<<"Old Den Den Mushi (televisions) filter applied successfully!\n";
                 modified = true;
                 break;
             }
-            case 11: {
+            case 11: { // Filter 11: Crop Image
                 crop_image(*currentImage);
                 modified = true ;
-                cout << "croped filter applied successfully!\n";
+                cout << "Crop Image filter applied successfully!\n";
                 break;
             }
-            case 12 :
+            case 12: { // Filter 12: Purple Filter (Wano Night)
+                purple_filter(*currentImage);
+                modified = true;
+                cout << "purple filter applied successfully!\n";
+                break;
+            }
+            case 13: { // Filter 13: Merge Filter
+                cout << "Select merge method: \n(1) Merge with resize\n (2) Merge with crop\n choice: ";
+                int chc;
+                cin >> chc;
+                if (chc == 1) {
+                    merge_with_resize(*currentImage);
+                }
+                else {
+                    merge_with_crop(*currentImage);
+                }
+                modified = true;
+                cout << "Merge filter applied successfully!\n";
+                break;
+            }
+            case  :
             {
                 cout<<"Blur Images selected successfully! \n";
                 blur_image(*currentImage);
@@ -262,25 +297,23 @@ int main() {
                 modified =true;
                 break;
             }
-            case 13: { // Exit
-                check_and_save_prompt(*currentImage, currentFilename, modified);
-                cout << "Exiting program. Goodbye!\n";
-                if (currentImage != nullptr) delete currentImage;
-                return 0;
-            }
-            case 15:{
-                purple_filter(*currentImage);
-                modified = true;
-                cout << "purple filter applied successfully!\n";
-            }
-            case 16:
+            case :
             {
                 cout<< "Infrared filter selected successfully!\n";
                 infrared(*currentImage);
                 modified = true;
                 break;
             }
-
+            case 14: { // Save Image
+                save_image_work_flow(*currentImage, currentFilename, modified);
+                break;
+            }
+            case 15: { // Exit
+                check_and_save_prompt(*currentImage, currentFilename, modified);
+                cout << "Exiting program. Goodbye!\n";
+                if (currentImage != nullptr) delete currentImage;
+                return 0;
+            }
             default:
                 cout << "Invalid option! Please select between 0 and 10.\n";
                 break;
@@ -446,25 +479,7 @@ void image_information(Image &image, string file) {
     cout << "Image width: " << image.width << " px" << '\n';
 }
 
-void filters_menu() {
-    cout << "\n================ Filters Menu ================\n";
-    cout << "(0)  Load a new image\n";
-    cout << "(1)  Filter 1: Grayscale Conversion\n";
-    cout << "(2)  Filter 2: Black and White\n";
-    cout << "(3)  Filter 3: Invert Image\n";
-    cout << "(4)  Filter 4: Adding a Frame to the Picture\n";
-    cout << "(5)  Filter 5: Flip Image\n";
-    cout << "(6)  Filter 6: Rotate Image\n";
-    cout << "(7)  Filter 7: Darken and Lighten Image\n";
-    cout << "(8)  Filter 8: Resizing Images\n";
-    cout << "(9)  Filter 9: Detect Image Edges\n";//filter 10
-    cout<<  "(10) Filter 10: Old Den Den Mushi (televisions)\n";//filter 14
-    cout << "(11) Filter 11: Crop Image\n";//filter 11
-    cout << "(15) Filter 15: Purple Filter (Wano Night)\n";//filter 15
-    cout << "(12) Save the image\n";
-    cout << "(13) Exit\n";
-    cout << "==============================================\n";
-}
+
 
 void dark_light(Image& image) {
     cout << "Do you want to lighten the image? (yes/no): ";
@@ -630,6 +645,58 @@ void horizontal_flip(Image &image) {
         }
     }
     image = new_image;
+}
+
+void resize_for_merge(Image &img, int newh, int neww)
+{
+    float hp=img.height*1.0/newh;
+    float wp=img.width*1.0/neww;
+    Image new_img(neww,newh);
+    for(int i=0;i<newh;i++)
+    {
+        for(int j=0;j<neww;j++)
+        {
+            for(int k=0;k<3;k++)
+            {
+                new_img(j,i,k)=img((int)(j*wp),(int)(i*hp),k);
+            }
+        }
+    }
+    img = new_img;
+}
+
+void merge_with_resize(Image &img1, Image &img2) {
+    int max_h = max(img1.height,img2.height);
+    int max_w = max(img1.width,img2.width);
+    Image merged_img(max_w, max_h);
+    if (img1.height != max_h || img1.width != max_w) {
+
+        resize_for_merge(img1, max_h, max_w);
+
+    }
+    else if (img2.height != max_h || img2.width != max_w) {
+        resize_for_merge(img2, max_h, max_w);
+    }
+    for (int i = 0; i < max_w; i++) {
+        for (int j = 0; j < max_h; j++) {
+            for (int k = 0; k < 3; k++) {
+                merged_img(i, j, k) = (img1(i , j, k) + img2(i , j, k)) / 2;
+            }
+        }
+    }
+}
+
+void merge_with_crop(Image &img1, Image &img2) {
+    int min_h = min(img1.height,img2.height);
+    int min_w = min(img1.width,img2.width);
+    Image merged_img(min_w, min_h);
+    for (int i = 0; i < min_w; i++) {
+        for (int j = 0; j < min_h; j++) {
+            for (int k = 0; k < 3; k++) {
+                merged_img(i, j, k) = (img1(i , j, k) + img2(i , j, k)) / 2;
+            }
+        }
+    }
 }
 
 void vertical_flip(Image &image) {

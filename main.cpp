@@ -1,17 +1,22 @@
 #include <iostream>
+#include <bits/stdc++.h>
 #include "Image_Class.h"
+#include <algorithm>
 
 void grayscale_luminance();
 void grayscale_average();
 void horizontal_flip();
 void vertical_flip();
+void resize_image(Image &img, int newh, int neww);
+void merge1();
+void merge2();
+
+using namespace std;
 
 int main() {
 
-    horizontal_flip();
-    vertical_flip();
-    grayscale_luminance();
-
+    merge1();
+    merge2();
     return 0;
 
 }
@@ -65,4 +70,61 @@ void vertical_flip() {
         }
     }
     new_img.saveImage("V_flipped.jpg");
+}
+void merge_with_resize() {
+    Image img1("toy1.jpg");
+    Image img2("toy2.jpg");
+    int max_h = max(img1.height,img2.height);
+    int max_w = max(img1.width,img2.width);
+    Image merged_img(max_w, max_h);
+    if (img1.height != max_h || img1.width != max_w) {
+
+        resize_image(img1, max_h, max_w);
+
+    }
+    else if (img2.height != max_h || img2.width != max_w) {
+        resize_image(img2, max_h, max_w);
+    }
+    for (int i = 0; i < max_w; i++) {
+        for (int j = 0; j < max_h; j++) {
+            for (int k = 0; k < 3; k++) {
+                merged_img(i, j, k) = (img1(i , j, k) + img2(i , j, k)) / 2;
+            }
+        }
+    }
+    merged_img.saveImage("output1.jpg");
+}
+void merge_with_crop() {
+    Image img1("toy1.jpg");
+    Image img2("toy2.jpg");
+    int min_h = min(img1.height,img2.height);
+    int min_w = min(img1.width,img2.width);
+    Image merged_img(min_w, min_h);
+     for (int i = 0; i < min_w; i++) {
+        for (int j = 0; j < min_h; j++) {
+            for (int k = 0; k < 3; k++) {
+                merged_img(i, j, k) = (img1(i , j, k) + img2(i , j, k)) / 2;
+            }
+        }
+    }
+    merged_img.saveImage("output2.jpg");
+
+}
+void resize_for_merge(Image &img, int newh, int neww)
+{
+
+    float hp=img.height*1.0/newh;
+    float wp=img.width*1.0/neww;
+    Image new_img(neww,newh);
+    for(int i=0;i<newh;i++)
+    {
+        for(int j=0;j<neww;j++)
+        {
+            for(int k=0;k<3;k++)
+            {
+                new_img(j,i,k)=img((int)(j*wp),(int)(i*hp),k);
+            }
+        }
+    }
+    img = new_img;
 }
