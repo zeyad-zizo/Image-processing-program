@@ -17,7 +17,8 @@ void resize_image(Image& img);
 //part 2 by refaai
 void detect_imageedges(Image &image);
 void  old_tv(Image &image);
-
+//fliters youef start filters => inert image (3) , dark_light (7) , crop_image (11)
+void crop_image(Image &image);
 void invert_image(Image &image);
 void dark_light(Image &image);
 void grayscale_luminance(Image &image);
@@ -207,7 +208,6 @@ int main() {
                 break;
             }
             case 7: { // Filter 7: Darken and Lighten Image
-                cout << "Do you want to lighten the image? (yes/no): ";
                 dark_light(*currentImage);
                 modified = true;
                 cout << "Darken/Lighten filter applied successfully!\n";
@@ -231,11 +231,17 @@ int main() {
                 modified = true;
                 break;
             }
-            case 11: { // Save Image
+            case 11: {
+                crop_image(*currentImage);
+                modified = true ;
+                cout << "croped filter applied successfully!\n";
+                break;
+            }
+            case 12: { // Save Image
                 save_image_work_flow(*currentImage, currentFilename, modified);
                 break;
             }
-            case 12: { // Exit
+            case 13: { // Exit
                 check_and_save_prompt(*currentImage, currentFilename, modified);
                 cout << "Exiting program. Goodbye!\n";
                 if (currentImage != nullptr) delete currentImage;
@@ -382,12 +388,14 @@ void filters_menu() {
     cout << "(8)  Filter 8: Resizing Images\n";
     cout << "(9)  Filter 9: Detect Image Edges\n";//filter 10
     cout<<  "(10) Filter 10: Old Den Den Mushi (televisions)\n";//filter 14
-    cout << "(11) Save the image\n";
-    cout << "(12) Exit\n";
+    cout << "(11) Filter 11: Crop Image\n";//filter 11
+    cout << "(12) Save the image\n";
+    cout << "(13) Exit\n";
     cout << "==============================================\n";
 }
 
 void dark_light(Image& image) {
+    cout << "Do you want to lighten the image? (yes/no): ";
     string option;
     cin >> option;
     for (int i = 0; i < image.width; i++) {
@@ -408,12 +416,36 @@ void dark_light(Image& image) {
 void invert_image(Image& image) {
     for (int i = 0; i < image.width; i++) {
         for (int j = 0; j < image.height; j++) {
-            image(i, j, 0) = 255 - image(i, j, 0);
-            image(i, j, 1) = 255 - image(i, j, 1);
-            image(i, j, 2) = 255 - image(i, j, 2);
+            for (int k = 0; k < 3; k++) {
+                image(i, j, k) = 255 - image(i, j, k);
+            }
         }
     }
 }
+
+ void crop_image(Image &image) {
+     int x , y , w , h;
+     cout << "Entar Starting Point X and Y" << endl;
+     cin >> x >> y;
+     cout << "Enter width and height (W H): "<< endl;
+     cin >> w >> h;
+     while (x < 0 || y < 0 || w <= 0 || h <= 0 || (x + w) > image.width || (y + h) > image.height) {
+         cout << "Invalid boundaries! Please enter valid (x y width height) within image size ("
+              << image.width << "x" << image.height << "): ";
+         cin >> x >> y >> w >> h;
+     }
+     Image cropped(w, h);
+     for (int i = 0; i < w; i++) {
+         for (int j = 0; j < h; j++) {
+             for (int k = 0; k < 3; k++) {
+                 cropped(i, j, k) = image(x + i, y + j, k);
+
+             }
+         }
+     }
+     image = cropped;
+ }
+
 
 void black_and_white(Image &image) {
     for (int i = 0; i < image.width; ++i) {
