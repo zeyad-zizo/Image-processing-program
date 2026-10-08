@@ -10,10 +10,12 @@ Name: Abdelrahman Adel Abdeletawab Ali  | ID: 20251230 | made filters:4,8,12,16
 #include <filesystem>
 #include <bits/stdc++.h>
 using namespace std;
-// Functions Prototype
-void simpleframe(Image& img);
-void fancyframe(Image& img);
-void resize_image(Image& img);
+// p1 Functions Prototype by abdo
+void simpleframe(Image& img); //filter 4
+void fancyframe(Image& img);  //filter 4
+void resize_image(Image& img); //filter 8
+void infrared(Image& img);    //filter 16
+void blur_image(Image& img);   //filter 12
 //part 2 by refaai
 void detect_imageedges(Image &image);
 void  old_tv(Image &image);
@@ -220,13 +222,23 @@ int main() {
                 modified = true;
                 break;
             }
-            case 9: {//Filter 10(in assignment): detect image edge
+                case 9: { // Save Image
+                save_image_work_flow(*currentImage, currentFilename, modified);
+                break;
+            }
+            case 50: {//Filter 10(in assignment): detect image edge
                 detect_imageedges(*currentImage);
                 cout<<"Detect ImageEdges filter applied successfully!\n";
                 modified = true;
                 break;
             }
-            case 10: {
+                        case 10: { // Exit
+                check_and_save_prompt(*currentImage, currentFilename, modified);
+                cout << "Exiting program. Goodbye!\n";
+                if (currentImage != nullptr) delete currentImage;
+                return 0;
+            }
+            case 51: {
                   old_tv(*currentImage);
                 cout<<"Old Den Den Mushi (televisions) filter applied successfully!\n";
                 modified = true;
@@ -238,13 +250,16 @@ int main() {
                 cout << "croped filter applied successfully!\n";
                 break;
             }
-            case 15:{
-                purple_filter(*currentImage);
-                modified = true;
-                cout << "purple filter applied successfully!\n";
-            }
-            case 12: { // Save Image
-                save_image_work_flow(*currentImage, currentFilename, modified);
+            case 12 :
+            {
+                cout<<"Blur Images selected successfully! \n";
+                blur_image(*currentImage);
+                blur_image(*currentImage);
+                blur_image(*currentImage);
+                blur_image(*currentImage);
+                blur_image(*currentImage);
+                blur_image(*currentImage);
+                modified =true;
                 break;
             }
             case 13: { // Exit
@@ -253,6 +268,19 @@ int main() {
                 if (currentImage != nullptr) delete currentImage;
                 return 0;
             }
+            case 15:{
+                purple_filter(*currentImage);
+                modified = true;
+                cout << "purple filter applied successfully!\n";
+            }
+            case 16:
+            {
+                cout<< "Infrared filter selected successfully!\n";
+                infrared(*currentImage);
+                modified = true;
+                break;
+            }
+
             default:
                 cout << "Invalid option! Please select between 0 and 10.\n";
                 break;
@@ -337,7 +365,25 @@ void  fancyframe(Image& img)//filter 4 p2
     }
     img =image;
 }
-    //add another frame
+//blur box image
+void blur_image(Image& img){
+    Image img2(img.width,img.height);
+    for(int i=1; i<img.height-1;i++)
+    {
+        for(int j=1; j<img.width-1;j++)
+        {
+            for(int k=0;k<3;k++)
+            {    
+                img2(j,i,k)=((img(j,i,k))+img(j+1,i,k)+img(j+1,i+1,k)+img(j+1,i-1,k)+img(j-1,i,k)+img(j-1,i+1,k)+img(j-1,i-1,k)+img(j,i-1,k)+img(j,i+1,k))/9;
+                //img2(j,i,k)=((int)(img(j,i,k))+img(j+1,i,k)+img(j+1,i+1,k)+img(j+1,i-1,k)+img(j-1,i,k)+img(j-1,i+1,k)+img(j-1,i-1,k)+img(j,i-1,k)+img(j,i+1,k))/9;
+                //or int w=img(j+1,i,k)+img(j+1,i+1,k)+img(j+1,i-1,k)+img(j-1,i,k)+img(j-1,i+1,k)+img(j-1,i-1,k)+img(j,i-1,k)+img(j,i+1,k))/9;
+                //يجبر الناتج انه يكون انتيجر وليس انسيند شار السبب ان هنا في اوفر لود ابوريتور بتعمل  روند في حاله ان الرقم تعدي 255 الا في حالتان هما ان الداله امج ترجع للون البكسل انتيجر او اني اعمل متغير كيه زي كده
+            }
+        }
+    }
+    img=img2;
+}
+//add another frame
 void resize_image(Image& img)
     {
     cout<<"Enter the new height and width of the image";
@@ -358,6 +404,25 @@ void resize_image(Image& img)
     }
     img =img2;
     }
+        //convert to infrared
+void infrared(Image& img)
+{
+    for(int i=0;i<img.height;i++)
+    {
+        for(int j=0;j<img.width;j++)
+        {
+            int avg=img(j,i,0)+img(j,i,1)+img(j,i,2);
+            avg/=3;
+            avg=255-avg;//invert  black--->white 0,0,0 --> 255,255,255
+            img(j,i,0)=255;
+            img(j,i,1)=avg;
+            img(j,i,2)=avg;
+          /*img(j,i,0)=avg;
+            img(j,i,1)=0;
+            img(j,i,2)=0; */
+        }
+    }
+}
 void rotate_filter(Image &image,bool &applied) {
     cout << "Which degree do you want: /90/ /180/ /270/ : ";
     int deg;
