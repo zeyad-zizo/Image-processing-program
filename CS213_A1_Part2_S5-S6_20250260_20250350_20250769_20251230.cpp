@@ -15,8 +15,10 @@ void grayscale_luminance(Image &image);
 void grayscale_average(Image &image);
 void horizontal_flip(Image &image);
 void vertical_flip(Image &image);
+void resize_for_merge(Image &img, int newh, int neww);
 void merge_with_resize(Image &image);
 void merge_with_crop(Image &image) ;
+void sunlight(Image &image);
 
 // p1 Functions Prototype by abdo
 void simpleframe(Image& img); //filter 4
@@ -297,7 +299,7 @@ int main() {
                 modified =true;
                 break;
             }
-            case :
+            case   :
             {
                 cout<< "Infrared filter selected successfully!\n";
                 infrared(*currentImage);
@@ -647,8 +649,19 @@ void horizontal_flip(Image &image) {
     image = new_image;
 }
 
-void resize_for_merge(Image &img, int newh, int neww)
-{
+void vertical_flip(Image &image) {
+    Image new_image(image.width, image.height);
+    for (int i = 0; i < image.width; i++) {
+        for (int j = 0; j < image.height; j++) {
+            for (int x = 0; x < 3; x++) {
+                new_image(i, j, x) = image(i, image.height - 1 - j, x);
+            }
+        }
+    }
+    image = new_image;
+}
+
+void resize_for_merge(Image &img, int newh, int neww){
     float hp=img.height*1.0/newh;
     float wp=img.width*1.0/neww;
     Image new_img(neww,newh);
@@ -699,16 +712,14 @@ void merge_with_crop(Image &img1, Image &img2) {
     }
 }
 
-void vertical_flip(Image &image) {
-    Image new_image(image.width, image.height);
+void sunlight(Image &image) {
     for (int i = 0; i < image.width; i++) {
         for (int j = 0; j < image.height; j++) {
-            for (int x = 0; x < 3; x++) {
-                new_image(i, j, x) = image(i, image.height - 1 - j, x);
-            }
+            image(i, j, 0) = min(255, (int)(image(i, j, 0) * 1.25));
+            image(i, j, 1) = min(255, (int)(image(i, j, 1) * 1.05));
+            image(i, j, 2) = min(255, (int)(image(i, j, 2) * 0.85));
         }
     }
-    image = new_image;
 }
 //part 2 by refaai
 //warning our image class reads x as columns and y as rows the make when replacing i and j

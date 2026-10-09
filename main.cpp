@@ -7,16 +7,14 @@ void grayscale_luminance();
 void grayscale_average();
 void horizontal_flip();
 void vertical_flip();
-void resize_image(Image &img, int newh, int neww);
-void merge1();
-void merge2();
+void resize_for_merge(Image &img, int newh, int neww);
+void sunlight();
 
 using namespace std;
 
 int main() {
 
-    merge1();
-    merge2();
+    sunlight();
     return 0;
 
 }
@@ -79,11 +77,11 @@ void merge_with_resize() {
     Image merged_img(max_w, max_h);
     if (img1.height != max_h || img1.width != max_w) {
 
-        resize_image(img1, max_h, max_w);
+        resize_for_merge(img1, max_h, max_w);
 
     }
     else if (img2.height != max_h || img2.width != max_w) {
-        resize_image(img2, max_h, max_w);
+        resize_for_merge(img2, max_h, max_w);
     }
     for (int i = 0; i < max_w; i++) {
         for (int j = 0; j < max_h; j++) {
@@ -127,4 +125,16 @@ void resize_for_merge(Image &img, int newh, int neww)
         }
     }
     img = new_img;
+}
+void sunlight() {
+    Image img("old_tv_image.jpg");
+    for (int i = 0; i < img.width; i++) {
+        for (int j = 0; j < img.height; j++) {
+            img(i, j, 0) = min(255, (int)(img(i, j, 0) * 1.25));
+            img(i, j, 1) = min(255, (int)(img(i, j, 1) * 1.05));
+            img(i, j, 2) = min(255, (int)(img(i, j, 2) * 0.85));
+        }
+    }
+    img.saveImage("output3.jpg");
+    cout << "OK" << "\n";
 }

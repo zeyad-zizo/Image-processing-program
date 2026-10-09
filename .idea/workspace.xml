@@ -27,10 +27,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b857c87e-ac7f-4012-84ce-56a5e27647fa" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/CS213_A1_Part2_S5-S6_20250260_20250350_20250769_20251230.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/CS213_A1_Part2_S5-S6_20250260_20250350_20250769_20251230.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FINAL_EDITION_V3.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/FINAL_EDITION_V3.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Image_Class.h" beforeDir="false" afterPath="$PROJECT_DIR$/Image_Class.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/finall.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/finall.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/main.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -146,7 +145,8 @@
       <workItem from="1790868320848" duration="2217000" />
       <workItem from="1790950013354" duration="3903000" />
       <workItem from="1791032902741" duration="11000" />
-      <workItem from="1791459573474" duration="11260000" />
+      <workItem from="1791459573474" duration="14702000" />
+      <workItem from="1791549853874" duration="3746000" />
     </task>
     <servers />
   </component>
