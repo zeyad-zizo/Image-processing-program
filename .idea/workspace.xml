@@ -30,7 +30,6 @@
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/CS213_A1_Part2_S5-S6_20250260_20250350_20250769_20251230.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/CS213_A1_Part2_S5-S6_20250260_20250350_20250769_20251230.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Image_Class.h" beforeDir="false" afterPath="$PROJECT_DIR$/Image_Class.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/main.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -65,35 +64,36 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;C/C++ File.FINAL_EDITION_V3.cpp.executor&quot;: &quot;Run&quot;,
-    &quot;C/C++ File.main.cpp.executor&quot;: &quot;Run&quot;,
-    &quot;CMake Application.Image_proccessing_project_.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.RadMigrateCodeStyle&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.west.config.association.type.startup.service&quot;: &quot;true&quot;,
-    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/LOQ/CLionProjects/Image proccessing project/cmake-build-debug/.cmake&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;org.rust.first.attach.projects&quot;: &quot;true&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "C/C++ File.CS213_A1_Part2_S5-S6_20250260_20250350_20250769_20251230.cpp.executor": "Run",
+    "C/C++ File.FINAL_EDITION_V3.cpp.executor": "Run",
+    "C/C++ File.main.cpp.executor": "Run",
+    "CMake Application.Image_proccessing_project_.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.RadMigrateCodeStyle": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "RunOnceActivity.west.config.association.type.startup.service": "true",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "master",
+    "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "C:/Users/LOQ/CLionProjects/Image proccessing project/cmake-build-debug/.cmake",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "org.rust.first.attach.projects": "true",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\LOQ\CLionProjects\Image proccessing project\cmake-build-debug\.cmake" />
@@ -105,7 +105,13 @@
       <recent name="C:\Users\LOQ\CLionProjects\Image proccessing project" />
     </key>
   </component>
-  <component name="RunManager" selected="C/C++ File.main.cpp">
+  <component name="RunManager" selected="C/C++ File.CS213_A1_Part2_S5-S6_20250260_20250350_20250769_20251230.cpp">
+    <configuration name="CS213_A1_Part2_S5-S6_20250260_20250350_20250769_20251230.cpp" type="CppFileRunConfiguration" factoryName="CppFileRunConfiguration" temporary="true" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" WORKING_DIR="file://$PROJECT_DIR$/cmake-build-debug" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Image proccessing project" TARGET_NAME="CS213_A1_Part2_S5-S6_20250260_20250350_20250769_20251230.cpp" CONFIG_NAME="CS213_A1_Part2_S5-S6_20250260_20250350_20250769_20251230.cpp">
+      <option name="sourceFile" value="CS213_A1_Part2_S5-S6_20250260_20250350_20250769_20251230.cpp" />
+      <method v="2">
+        <option name="com.jetbrains.cidr.cpp.runfile.CppFileBuildBeforeRunTaskProvider$BasicBuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="FINAL_EDITION_V3.cpp" type="CppFileRunConfiguration" factoryName="CppFileRunConfiguration" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" WORKING_DIR="file://$PROJECT_DIR$/cmake-build-debug" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Image proccessing project" TARGET_NAME="FINAL_EDITION_V3.cpp" CONFIG_NAME="FINAL_EDITION_V3.cpp">
       <option name="sourceFile" value="C:\Users\LOQ\CLionProjects\Image proccessing project\FINAL_EDITION_V3.cpp" />
       <method v="2">
@@ -121,10 +127,12 @@
     </configuration>
     <list>
       <item itemvalue="C/C++ File.FINAL_EDITION_V3.cpp" />
+      <item itemvalue="C/C++ File.CS213_A1_Part2_S5-S6_20250260_20250350_20250769_20251230.cpp" />
       <item itemvalue="C/C++ File.main.cpp" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="C/C++ File.CS213_A1_Part2_S5-S6_20250260_20250350_20250769_20251230.cpp" />
         <item itemvalue="C/C++ File.main.cpp" />
       </list>
     </recent_temporary>
@@ -146,7 +154,7 @@
       <workItem from="1790950013354" duration="3903000" />
       <workItem from="1791032902741" duration="11000" />
       <workItem from="1791459573474" duration="14702000" />
-      <workItem from="1791549853874" duration="3746000" />
+      <workItem from="1791549853874" duration="10899000" />
     </task>
     <servers />
   </component>

@@ -16,8 +16,8 @@ void grayscale_average(Image &image);
 void horizontal_flip(Image &image);
 void vertical_flip(Image &image);
 void resize_for_merge(Image &img, int newh, int neww);
-void merge_with_resize(Image &image);
-void merge_with_crop(Image &image) ;
+void merge_with_resize(Image &image1, Image &image2);
+void merge_with_crop(Image &image1, Image &image2) ;
 void sunlight(Image &image);
 
 // p1 Functions Prototype by abdo
@@ -42,6 +42,7 @@ void rotate_filter(Image &image,bool &applied);
 void image_information(Image &image, string file);
 void filters_menu();
 
+bool merge_flag = false;
 // Helper function to check if file extension is valid
 bool is_valid_extension(const string &filename) {
     string ext = "";
@@ -56,7 +57,13 @@ bool is_valid_extension(const string &filename) {
 // Function to handle loading an image
 bool load_Image(Image *&image, string &currentFilename) {
     string filename;
-    cout << "Enter the image name: ";
+    if (merge_flag == true) {
+        cout << "Enter 2nd image name: ";
+    }
+    // I want to enter the 2nd image name and handle the 2 image names so as I can merge them !!!!!
+    else {
+        cout << "Enter the image name: ";
+    }
     cin >> filename;
 
     if (!filesystem::exists(filename) || !filesystem::is_regular_file(filename)) {
@@ -276,14 +283,17 @@ int main() {
                 break;
             }
             case 13: { // Filter 13: Merge Filter
+                while (!load_Image(currentImage, currentFilename)) {
+                    cout << "Please try loading a valid image file.\n";
+                }
                 cout << "Select merge method: \n(1) Merge with resize\n (2) Merge with crop\n choice: ";
                 int chc;
                 cin >> chc;
                 if (chc == 1) {
-                    merge_with_resize(*currentImage);
+                    merge_with_resize(*currentImage, *currentImage);
                 }
                 else {
-                    merge_with_crop(*currentImage);
+                    merge_with_crop(*currentImage, *currentImage);
                 }
                 modified = true;
                 cout << "Merge filter applied successfully!\n";
@@ -686,35 +696,35 @@ void resize_for_merge(Image &img, int newh, int neww){
     img = new_img;
 }
 
-void merge_with_resize(Image &img1, Image &img2) {
-    int max_h = max(img1.height,img2.height);
-    int max_w = max(img1.width,img2.width);
+void merge_with_resize(Image &image1, Image &image2) {
+    merge_flag = true;
+    int max_h = max(image1.height,image2.height);
+    int max_w = max(image1.width,image2.width);
     Image merged_img(max_w, max_h);
-    if (img1.height != max_h || img1.width != max_w) {
-
-        resize_for_merge(img1, max_h, max_w);
-
+    if (image1.height != max_h || image1.width != max_w) {
+        resize_for_merge(image1, max_h, max_w);
     }
-    else if (img2.height != max_h || img2.width != max_w) {
-        resize_for_merge(img2, max_h, max_w);
+    else if (image2.height != max_h || image2.width != max_w) {
+        resize_for_merge(image2, max_h, max_w);
     }
     for (int i = 0; i < max_w; i++) {
         for (int j = 0; j < max_h; j++) {
             for (int k = 0; k < 3; k++) {
-                merged_img(i, j, k) = (img1(i , j, k) + img2(i , j, k)) / 2;
+                merged_img(i, j, k) = (image1(i , j, k) + image2(i , j, k)) / 2;
             }
         }
     }
 }
 
-void merge_with_crop(Image &img1, Image &img2) {
-    int min_h = min(img1.height,img2.height);
-    int min_w = min(img1.width,img2.width);
+void merge_with_crop(Image &image1, Image &image2) {
+    merge_flag = true;
+    int min_h = min(image1.height,image2.height);
+    int min_w = min(image1.width,image2.width);
     Image merged_img(min_w, min_h);
     for (int i = 0; i < min_w; i++) {
         for (int j = 0; j < min_h; j++) {
             for (int k = 0; k < 3; k++) {
-                merged_img(i, j, k) = (img1(i , j, k) + img2(i , j, k)) / 2;
+                merged_img(i, j, k) = (image1(i , j, k) + image2(i , j, k)) / 2;
             }
         }
     }
