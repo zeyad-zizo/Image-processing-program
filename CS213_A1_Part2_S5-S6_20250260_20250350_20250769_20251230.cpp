@@ -144,8 +144,9 @@ void filters_menu() {
     cout << "(11) Filter 11: Crop Image\n";
     cout << "(12) Filter 12: Purple Filter (Wano Night)\n";
     cout << "(13) Filter 13: Merge Filter\n";
-    cout << "(14) Save the image\n";
-    cout << "(15) Exit\n";
+    cout << "(14) Filter 14: Sunlight Filter\n";
+    cout << "(15) Save the image\n";
+    cout << "(16) Exit\n";
     cout << "==============================================\n";
 }
 int main() {
@@ -287,6 +288,12 @@ int main() {
                 cout << "Merge filter applied successfully!\n";
                 break;
             }
+            case 14: { // Filter 14: Sunlight Filter
+                sunlight(*currentImage);
+                modified = true;
+                cout << "Sunlight Filter appliedd successfully!\n";
+                break;
+            }
             case  :
             {
                 cout<<"Blur Images selected successfully! \n";
@@ -306,11 +313,11 @@ int main() {
                 modified = true;
                 break;
             }
-            case 14: { // Save Image
+            case 15: { // Save Image
                 save_image_work_flow(*currentImage, currentFilename, modified);
                 break;
             }
-            case 15: { // Exit
+            case 16: { // Exit
                 check_and_save_prompt(*currentImage, currentFilename, modified);
                 cout << "Exiting program. Goodbye!\n";
                 if (currentImage != nullptr) delete currentImage;
