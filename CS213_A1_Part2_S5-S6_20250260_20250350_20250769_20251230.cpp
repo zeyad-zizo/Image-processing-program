@@ -38,7 +38,6 @@ void black_and_white(Image &image);
 void rotate_270(Image &image);
 void rotate_90(Image &image);
 void rotate_180(Image &image);
-//void rotate_freely(Image &image);
 void rotate_filter(Image &image,bool &applied);
 void image_information(Image &image, string file);
 void filters_menu();
@@ -145,8 +144,10 @@ void filters_menu() {
     cout << "(12) Filter 12: Purple Filter (Wano Night)\n";
     cout << "(13) Filter 13: Merge Filter\n";
     cout << "(14) Filter 14: Sunlight Filter\n";
-    cout << "(15) Save the image\n";
-    cout << "(16) Exit\n";
+    cout<<  "(15) Filter 15: Blur Image\n";
+    cout<<  "(16) Filter 16: Infrare Image\n";
+    cout << "(17) Save the image\n";
+    cout << "(18) Exit\n";
     cout << "==============================================\n";
 }
 int main() {
@@ -294,7 +295,7 @@ int main() {
                 cout << "Sunlight Filter appliedd successfully!\n";
                 break;
             }
-            case  :
+            case 15:
             {
                 cout<<"Blur Images selected successfully! \n";
                 blur_image(*currentImage);
@@ -306,18 +307,18 @@ int main() {
                 modified =true;
                 break;
             }
-            case   :
+            case 16:
             {
                 cout<< "Infrared filter selected successfully!\n";
                 infrared(*currentImage);
                 modified = true;
                 break;
             }
-            case 15: { // Save Image
+            case 17: { // Save Image
                 save_image_work_flow(*currentImage, currentFilename, modified);
                 break;
             }
-            case 16: { // Exit
+            case 18: { // Exit
                 check_and_save_prompt(*currentImage, currentFilename, modified);
                 cout << "Exiting program. Goodbye!\n";
                 if (currentImage != nullptr) delete currentImage;
