@@ -1,35 +1,48 @@
 /*
-section: S31, S32
+section: S5, S6
 Name: Zeyad Mohamed Abdelaziz Abdelaal | ID: 20250260 | made filters: 1,5,9,13
-Name: Abdelrahman Ahmed Morsu Kamel    | ID: 20250350 | made filters: 2,6,10,14
+Name: Abdelrahman Ahmed Morsy Kamel    | ID: 20250350 | made filters: 2,6,10,14
 Name: Youssef Sameh Abdelsamad tawfiq  | ID: 20250769 | made filters: 3,7,11,15
 Name: Abdelrahman Adel Abdeletawab Ali | ID: 20251230 | made filters:4,8,12,16
  */
 #include <iostream>
-#include "image_Class.h"
+#include "Image_Class.h"
 #include <filesystem>
 #include <bits/stdc++.h>
 using namespace std;
-// Functions Prototype
-void simpleframe(Image& img);
-void fancyframe(Image& img);
-void resize_image(Image& img);
-
-void invert_image(Image &image);
-void dark_light(Image &image);
+// Zeyad's functions
 void grayscale_luminance(Image &image);
 void grayscale_average(Image &image);
 void horizontal_flip(Image &image);
 void vertical_flip(Image &image);
+void resize_for_merge(Image &img, int newh, int neww);
+void merge_with_resize(Image &image1, Image &image2);
+void merge_with_crop(Image &image1, Image &image2) ;
+void sunlight(Image &image);
+
+// p1 Functions Prototype by abdo
+void simpleframe(Image& img); //filter 4
+void fancyframe(Image& img);  //filter 4
+void resize_image(Image& img); //filter 8
+void infrared(Image& img);    //filter 16
+void blur_image(Image& img);   //filter 12
+//part 2 by refaai
+void detect_imageedges(Image &image);
+void  old_tv(Image &image);
+//fliters youef start filters => inert image (3) , dark_light (7) , crop_image (11)
+void crop_image(Image &image);
+void invert_image(Image &image);
+void dark_light(Image &image ,char &val);
+void purple_filter(Image &image);
 void black_and_white(Image &image);
 void rotate_270(Image &image);
 void rotate_90(Image &image);
 void rotate_180(Image &image);
-//void rotate_freely(Image &image);
 void rotate_filter(Image &image,bool &applied);
 void image_information(Image &image, string file);
 void filters_menu();
 
+bool merge_flag = false;
 // Helper function to check if file extension is valid
 bool is_valid_extension(const string &filename) {
     string ext = "";
@@ -42,9 +55,15 @@ bool is_valid_extension(const string &filename) {
 }
 
 // Function to handle loading an image
-bool load_Image(Image*& image, string &currentFilename) {
+bool load_Image(Image *&image, string &currentFilename) {
     string filename;
-    cout << "Enter the image name: ";
+    if (merge_flag == true) {
+        cout << "Enter 2nd image name: ";
+    }
+    // I want to enter the 2nd image name and handle the 2 image names so as I can merge them !!!!!
+    else {
+        cout << "Enter the image name: ";
+    }
     cin >> filename;
 
     if (!filesystem::exists(filename) || !filesystem::is_regular_file(filename)) {
@@ -72,24 +91,32 @@ bool load_Image(Image*& image, string &currentFilename) {
 
 // Function to handle saving an image
 void save_image_work_flow(Image &image, string &currentFilename, bool &modified) {
-    cout << "Do you want to save in the same file (" << currentFilename << ")? (y/n): ";
     char choice;
+    cout << "Do you want to save in the same file (" << currentFilename << ")? (y/n): ";
     cin >> choice;
 
+    // 1. Validate choice input
+    while (tolower(choice) != 'y' && tolower(choice) != 'n') {
+        cout << "Invalid choice! Please enter 'y' for yes or 'n' for no: ";
+        cin >> choice;
+    }
     string saveFilename = currentFilename;
-    if (choice == 'n' || choice == 'N') {
+    // 2. Handle new filename prompt
+    if (tolower(choice) == 'n') {
         cout << "Enter new filename (with extension .jpg, .bmp, .png, .tga): ";
         cin >> saveFilename;
+
         while (!is_valid_extension(saveFilename)) {
             cout << "Invalid extension! Please enter a filename ending with .jpg, .bmp, .png, or .tga: ";
             cin >> saveFilename;
         }
     }
+    // 3. Attempt image saving
     try {
         image.saveImage(saveFilename);
         currentFilename = saveFilename;
         modified = false;
-        cout << "Image saved successfully as '" << saveFilename << "'!\n";
+      cout << "Image saved successfully as '" << saveFilename << "'!\n";
     } catch (...) {
         cout << "Error saving image!\n";
     }
@@ -107,8 +134,30 @@ void check_and_save_prompt(Image &image, string &currentFilename, bool &modified
     }
 }
 
+void filters_menu() {
+    cout << "\n================ Filters Menu ================\n";
+    cout << "(0)  Load a new image\n";
+    cout << "(1)  Filter 1:  Grayscale Conversion\n";
+    cout << "(2)  Filter 2:  Black and White\n";
+    cout << "(3)  Filter 3:  Invert Image\n";
+    cout << "(4)  Filter 4:  Adding a Frame to the Picture\n";
+    cout << "(5)  Filter 5:  Flip Image\n";
+    cout << "(6)  Filter 6:  Rotate Image\n";
+    cout << "(7)  Filter 7:  Darken and Lighten Image\n";
+    cout << "(8)  Filter 8:  Resizing Images\n";
+    cout << "(9)  Filter 9:  Detect Image Edges\n";
+    cout<<  "(10) Filter 10: Old Den Den Mushi (televisions)\n";
+    cout << "(11) Filter 11: Crop Image\n";
+    cout << "(12) Filter 12: Purple Filter (Wano Night)\n";
+    cout << "(13) Filter 13: Merge Filter\n";
+    cout << "(14) Filter 14: Sunlight Filter\n";
+    cout<<  "(15) Filter 15: Blur Image\n";
+    cout<<  "(16) Filter 16: Infrare Image\n";
+    cout << "(17) Save the image\n";
+    cout << "(18) Exit\n";
+    cout << "==============================================\n";
+}
 int main() {
-    cout << "Current Path: " << filesystem::current_path() << "\n";
     Image* currentImage = nullptr;
     string currentFilename = "";
     bool modified = false;
@@ -186,41 +235,117 @@ int main() {
                 if (sub == 1) horizontal_flip(*currentImage);
                 else vertical_flip(*currentImage);
                 modified = true;
-                cout << "Flip filter applied successfully!\n";
+                cout << "Flip Image filter applied successfully!\n";
                 break;
             }
             case 6: { // Filter 6: Rotate Image
                 rotate_filter(*currentImage,applied);
                 modified = true;
                     if (applied)
-                cout << "Rotate filter applied successfully!\n";
+                cout << "Rotate Image filter applied successfully!\n";
                 break;
             }
             case 7: { // Filter 7: Darken and Lighten Image
-                cout << "Do you want to lighten the image? (yes/no): ";
-                dark_light(*currentImage);
+                char val;
+                dark_light(*currentImage , val);
+                if (val=='d') {
+                    cout << "Dark Light filter applied successfully!\n";
+                }
+                else if (val=='l') {
+                    cout << "Light filter applied successfully!\n";
+                }
+                else {
+                    cout << "invalid input! Please try again.\n";
+                }
                 modified = true;
-                cout << "Darken/Lighten filter applied successfully!\n";
+
                 break;
             }
             case 8: { // Filter 8: Resizing Images (Placeholder / Expansion)
                 cout << "Filter 8 (Resizing) is selected.\n";
                 resize_image(*currentImage);
                 modified = true;
+                cout << "Resize Image filter applied successfully!\n";
                 break;
             }
-            case 9: { // Save Image
+            case 9: {// Filter 9: Detect Image Edge
+                detect_imageedges(*currentImage);
+                cout<<"Detect Image Edges filter applied successfully!\n";
+                modified = true;
+                break;
+            }
+            case 10: { // Filter 10: Old Den Den Mushi (televisions)
+                old_tv(*currentImage);
+                cout<<"Old Den Den Mushi (televisions) filter applied successfully!\n";
+                modified = true;
+                break;
+            }
+            case 11: { // Filter 11: Crop Image
+                crop_image(*currentImage);
+                modified = true ;
+                cout << "Crop Image filter applied successfully!\n";
+                break;
+            }
+            case 12: { // Filter 12: Purple Filter (Wano Night)
+                purple_filter(*currentImage);
+                modified = true;
+                cout << "purple filter applied successfully!\n";
+                break;
+            }
+            case 13: { // Filter 13: Merge Filter
+                while (!load_Image(currentImage, currentFilename)) {
+                    cout << "Please try loading a valid image file.\n";
+                }
+                cout << "Select merge method: \n(1) Merge with resize\n (2) Merge with crop\n choice: ";
+                int chc;
+                cin >> chc;
+                if (chc == 1) {
+                    merge_with_resize(*currentImage, *currentImage);
+                }
+                else {
+                    merge_with_crop(*currentImage, *currentImage);
+                }
+                modified = true;
+                cout << "Merge filter applied successfully!\n";
+                break;
+            }
+            case 14: { // Filter 14: Sunlight Filter
+                sunlight(*currentImage);
+                modified = true;
+                cout << "Sunlight Filter appliedd successfully!\n";
+                break;
+            }
+            case 15:
+            {
+                cout<<"Blur Images selected successfully! \n";
+                blur_image(*currentImage);
+                blur_image(*currentImage);
+                blur_image(*currentImage);
+                blur_image(*currentImage);
+                blur_image(*currentImage);
+                blur_image(*currentImage);
+                modified =true;
+                break;
+            }
+            case 16:
+            {
+                cout<< "Infrared filter selected successfully!\n";
+                infrared(*currentImage);
+                modified = true;
+                break;
+            }
+            case 17: { // Save Image
                 save_image_work_flow(*currentImage, currentFilename, modified);
                 break;
             }
-            case 10: { // Exit
+            case 18: { // Exit
                 check_and_save_prompt(*currentImage, currentFilename, modified);
                 cout << "Exiting program. Goodbye!\n";
                 if (currentImage != nullptr) delete currentImage;
                 return 0;
             }
             default:
-                cout << "Invalid option! Please select between 0 and 10.\n";
+                cout << "Invalid option! Please select between 0 and 18.\n";
                 break;
         }
     }
@@ -303,7 +428,25 @@ void  fancyframe(Image& img)//filter 4 p2
     }
     img =image;
 }
-    //add another frame
+//blur box image
+void blur_image(Image& img){
+    Image img2(img.width,img.height);
+    for(int i=1; i<img.height-1;i++)
+    {
+        for(int j=1; j<img.width-1;j++)
+        {
+            for(int k=0;k<3;k++)
+            {
+                img2(j,i,k)=((img(j,i,k))+img(j+1,i,k)+img(j+1,i+1,k)+img(j+1,i-1,k)+img(j-1,i,k)+img(j-1,i+1,k)+img(j-1,i-1,k)+img(j,i-1,k)+img(j,i+1,k))/9;
+                //img2(j,i,k)=((int)(img(j,i,k))+img(j+1,i,k)+img(j+1,i+1,k)+img(j+1,i-1,k)+img(j-1,i,k)+img(j-1,i+1,k)+img(j-1,i-1,k)+img(j,i-1,k)+img(j,i+1,k))/9;
+                //or int w=img(j+1,i,k)+img(j+1,i+1,k)+img(j+1,i-1,k)+img(j-1,i,k)+img(j-1,i+1,k)+img(j-1,i-1,k)+img(j,i-1,k)+img(j,i+1,k))/9;
+                //يجبر الناتج انه يكون انتيجر وليس انسيند شار السبب ان هنا في اوفر لود ابوريتور بتعمل  روند في حاله ان الرقم تعدي 255 الا في حالتان هما ان الداله امج ترجع للون البكسل انتيجر او اني اعمل متغير كيه زي كده
+            }
+        }
+    }
+    img=img2;
+}
+//add another frame
 void resize_image(Image& img)
     {
     cout<<"Enter the new height and width of the image";
@@ -324,6 +467,25 @@ void resize_image(Image& img)
     }
     img =img2;
     }
+        //convert to infrared
+void infrared(Image& img)
+{
+    for(int i=0;i<img.height;i++)
+    {
+        for(int j=0;j<img.width;j++)
+        {
+            int avg=img(j,i,0)+img(j,i,1)+img(j,i,2);
+            avg/=3;
+            avg=255-avg;//invert  black--->white 0,0,0 --> 255,255,255
+            img(j,i,0)=255;
+            img(j,i,1)=avg;
+            img(j,i,2)=avg;
+          /*img(j,i,0)=avg;
+            img(j,i,1)=0;
+            img(j,i,2)=0; */
+        }
+    }
+}
 void rotate_filter(Image &image,bool &applied) {
     cout << "Which degree do you want: /90/ /180/ /270/ : ";
     int deg;
@@ -347,34 +509,23 @@ void image_information(Image &image, string file) {
     cout << "Image width: " << image.width << " px" << '\n';
 }
 
-void filters_menu() {
-    cout << "\n================ Filters Menu ================\n";
-    cout << "(0) Load a new image\n";
-    cout << "(1) Filter 1: Grayscale Conversion\n";
-    cout << "(2) Filter 2: Black and White\n";
-    cout << "(3) Filter 3: Invert Image\n";
-    cout << "(4) Filter 4: Adding a Frame to the Picture\n";
-    cout << "(5) Filter 5: Flip Image\n";
-    cout << "(6) Filter 6: Rotate Image\n";
-    cout << "(7) Filter 7: Darken and Lighten Image\n";
-    cout << "(8) Filter 8: Resizing Images\n";
-    cout << "(9) Save the image\n";
-    cout << "(10) Exit\n";
-    cout << "==============================================\n";
-}
 
-void dark_light(Image& image) {
-    string option;
-    cin >> option;
+
+void dark_light(Image& image,char &val) {
+    cout << "Choose (d) for dark (l) for light: ";
+    cin >> val;
     for (int i = 0; i < image.width; i++) {
         for (int j = 0; j < image.height; j++) {
             for (int k = 0; k < 3; k++) {
-                if (option == "yes" || option == "Yes") {
+                if (val == 'l') {
                     int val = 1.5 * image(i, j, k);
                     image(i, j, k) = min(255, val);
-                } else {
+                } else if (val == 'd') {
                     int val = 0.5 * image(i, j, k);
                     image(i, j, k) = image(i, j, k) - val;
+                }
+                else {
+                    break;
                 }
             }
         }
@@ -384,11 +535,52 @@ void dark_light(Image& image) {
 void invert_image(Image& image) {
     for (int i = 0; i < image.width; i++) {
         for (int j = 0; j < image.height; j++) {
-            image(i, j, 0) = 255 - image(i, j, 0);
-            image(i, j, 1) = 255 - image(i, j, 1);
-            image(i, j, 2) = 255 - image(i, j, 2);
+            for (int k = 0; k < 3; k++) {
+                image(i, j, k) = 255 - image(i, j, k);
+            }
         }
     }
+}
+
+ void crop_image(Image &image) {
+     int x , y , w , h;
+     cout << "Entar Starting Point X and Y" << endl;
+     cin >> x >> y;
+     cout << "Enter width and height (W H): "<< endl;
+     cin >> w >> h;
+     while (x < 0 || y < 0 || w <= 0 || h <= 0 || (x + w) > image.width || (y + h) > image.height) {
+         cout << "Invalid boundaries! Please enter valid (x y width height) within image size ("
+              << image.width << "x" << image.height << "): ";
+         cin >> x >> y >> w >> h;
+     }
+     Image cropped(w, h);
+     for (int i = 0; i < w; i++) {
+         for (int j = 0; j < h; j++) {
+             for (int k = 0; k < 3; k++) {
+                 cropped(i, j, k) = image(x + i, y + j, k);
+
+             }
+         }
+     }
+     image = cropped;
+ }
+
+
+void purple_filter(Image &image){
+ for (int i = 0 ; i < image.width; i++) {
+  for (int j = 0 ; j < image.height; j++) {
+   int r = image(i, j ,0);
+   int g = image(i, j, 1);
+   int b = image(i, j, 2);
+   int newr = min(255 ,50+r) ;
+   int newg = g * 0.5 ;
+   int newb = min(255, b + 50) ;
+   image(i, j, 0) = newr;
+   image(i, j, 1) = newg;
+   image(i, j, 2) = newb;
+  }
+ }
+
 }
 
 void black_and_white(Image &image) {
@@ -453,42 +645,6 @@ void rotate_180(Image &image) {
     image = rotated;
 }
 
-/*void rotate_freely(Image &image) {
-    constexpr double PI = 3.14159265358979323846;
-    double theta;
-    cout << "Enter the degree: ";
-    cin >> theta;
-
-    double rad = theta * (PI / 180.0);
-    int dim = ceil(sqrt(image.width * image.width + image.height * image.height));
-
-    double srcCenterX = image.width / 2.0;
-    double srcCenterY = image.height / 2.0;
-    double dstCenter = dim / 2.0;
-    Image rotated(dim, dim);
-
-    for (int dstY = 0; dstY < dim; dstY++) {
-        for (int dstX = 0; dstX < dim; dstX++) {
-            double x = dstX - dstCenter;
-            double y = dstY - dstCenter;
-
-            int srcX = round(x * cos(rad) - y * sin(rad) + srcCenterX);
-            int srcY = round(x * sin(rad) + y * cos(rad) + srcCenterY);
-
-            if (srcX >= 0 && srcX < image.width && srcY >= 0 && srcY < image.height) {
-                rotated.setPixel(dstX, dstY, 0, image.getPixel(srcX, srcY, 0));
-                rotated.setPixel(dstX, dstY, 1, image.getPixel(srcX, srcY, 1));
-                rotated.setPixel(dstX, dstY, 2, image.getPixel(srcX, srcY, 2));
-            } else {
-                rotated.setPixel(dstY, dstX, 0, 0);
-                rotated.setPixel(dstY, dstX, 1, 0);
-                rotated.setPixel(dstY, dstX, 2, 0);
-            }
-        }
-    }
-    image = rotated;
-}*/
-
 void grayscale_luminance(Image &image) {
     for (int i = 0; i < image.width; i++) {
         for (int j = 0; j < image.height; j++) {
@@ -531,6 +687,121 @@ void vertical_flip(Image &image) {
                 new_image(i, j, x) = image(i, image.height - 1 - j, x);
             }
         }
+    }
+    image = new_image;
+}
+
+void resize_for_merge(Image &img, int newh, int neww){
+    float hp=img.height*1.0/newh;
+    float wp=img.width*1.0/neww;
+    Image new_img(neww,newh);
+    for(int i=0;i<newh;i++)
+    {
+        for(int j=0;j<neww;j++)
+        {
+            for(int k=0;k<3;k++)
+            {
+                new_img(j,i,k)=img((int)(j*wp),(int)(i*hp),k);
+            }
+        }
+    }
+    img = new_img;
+}
+
+void merge_with_resize(Image &image1, Image &image2) {
+    merge_flag = true;
+    int max_h = max(image1.height,image2.height);
+    int max_w = max(image1.width,image2.width);
+    Image merged_img(max_w, max_h);
+    if (image1.height != max_h || image1.width != max_w) {
+        resize_for_merge(image1, max_h, max_w);
+    }
+    else if (image2.height != max_h || image2.width != max_w) {
+        resize_for_merge(image2, max_h, max_w);
+    }
+    for (int i = 0; i < max_w; i++) {
+        for (int j = 0; j < max_h; j++) {
+            for (int k = 0; k < 3; k++) {
+                merged_img(i, j, k) = (image1(i , j, k) + image2(i , j, k)) / 2;
+            }
+        }
+    }
+}
+
+void merge_with_crop(Image &image1, Image &image2) {
+    merge_flag = true;
+    int min_h = min(image1.height,image2.height);
+    int min_w = min(image1.width,image2.width);
+    Image merged_img(min_w, min_h);
+    for (int i = 0; i < min_w; i++) {
+        for (int j = 0; j < min_h; j++) {
+            for (int k = 0; k < 3; k++) {
+                merged_img(i, j, k) = (image1(i , j, k) + image2(i , j, k)) / 2;
+            }
+        }
+    }
+}
+
+void sunlight(Image &image) {
+    for (int i = 0; i < image.width; i++) {
+        for (int j = 0; j < image.height; j++) {
+            image(i, j, 0) = min(255, (int)(image(i, j, 0) * 1.25));
+            image(i, j, 1) = min(255, (int)(image(i, j, 1) * 1.05));
+            image(i, j, 2) = min(255, (int)(image(i, j, 2) * 0.85));
+        }
+    }
+}
+//part 2 by refaai
+//warning our image class reads x as columns and y as rows the make when replacing i and j
+void detect_imageedges(Image &image) {
+    Image orignal= image;
+    int sharp_jump=30;
+
+    for (int i = 0; i < image.width-1; i++) {
+        for (int j = 0; j < image.height-1; j++) {
+            int current=0;
+            int right=0;
+            int bottom=0;
+            for (int c = 0; c < 3; c++) {
+                current+=orignal(i, j, c);
+                right+=orignal(i+1, j, c);
+                bottom+=orignal(i, j+1, c);
+
+
+            }
+            current/=3;
+            right/=3;
+            bottom/=3;
+
+            int hor_diff=abs(current-right);
+            int ver_diff=abs(current-bottom);
+            int diff_sum=hor_diff+ver_diff;
+            int channel_color;
+            if (diff_sum>=sharp_jump){ channel_color=0;}
+            else {channel_color=255 ;}
+            image(i,j,0)=channel_color;
+            image(i,j,1)=channel_color;
+            image(i,j,2)=channel_color;
+        }
+    }
+}
+
+void  old_tv(Image &image) {
+    int shift=3;
+    Image new_image(image.width-15, image.height-15);
+    for (int i = 0; i < new_image.width; i++) {
+    for (int j = 0; j < new_image.height; j++) {
+
+        int redj=max(0,j-shift);
+        int bluej=min(new_image.height-1,j+shift);
+
+        if (j%2==0) {
+            new_image(i,redj,0)=image(i,j,0)*0.60f;
+            new_image(i,j,1)=image(i,j,1)*0.60f;
+            new_image(i,bluej,2)=image(i,j,2)*0.60f;
+        }
+    }
+
     }
     image = new_image;
 }
