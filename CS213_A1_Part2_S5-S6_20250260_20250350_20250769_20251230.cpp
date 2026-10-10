@@ -32,7 +32,7 @@ void  old_tv(Image &image);
 //fliters youef start filters => inert image (3) , dark_light (7) , crop_image (11)
 void crop_image(Image &image);
 void invert_image(Image &image);
-void dark_light(Image &image);
+void dark_light(Image &image ,char &val);
 void purple_filter(Image &image);
 void black_and_white(Image &image);
 void rotate_270(Image &image);
@@ -193,6 +193,12 @@ int main() {
                 cout << "Select Grayscale Method:\n(1) Luminance\n(2) Average\nChoice: ";
                 int sub;
                 cin >> sub;
+                while (cin.fail() || sub != 1 && sub != 2) {
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    cout << "Invalid choice! Please enter 1 or 2\n";
+                    cin >> sub;
+                }
                 if (sub == 1) grayscale_luminance(*currentImage);
                 else grayscale_average(*currentImage);
                 modified = true;
@@ -232,6 +238,12 @@ int main() {
                 cout << "Select Flip direction:\n(1) Horizontal\n(2) Vertical\nChoice: ";
                 int sub;
                 cin >> sub;
+                while (cin.fail() || sub != 1 && sub != 2) {
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    cout << "Invalid choice! Please enter 1 or 2\n";
+                    cin >> sub;
+                }
                 if (sub == 1) horizontal_flip(*currentImage);
                 else vertical_flip(*currentImage);
                 modified = true;
@@ -246,9 +258,18 @@ int main() {
                 break;
             }
             case 7: { // Filter 7: Darken and Lighten Image
-                dark_light(*currentImage);
+                char val;
+                dark_light(*currentImage , val);
+                if (val=='d') {
+                    cout << "Dark Light filter applied successfully!\n";
+                }
+                else if (val=='l') {
+                    cout << "Light filter applied successfully!\n";
+                }
+                else {
+                    cout << "invalid input! Please try again.\n";
+                }
                 modified = true;
-                cout << "Darken/Lighten filter applied successfully!\n";
                 break;
             }
             case 8: { // Filter 8: Resizing Images (Placeholder / Expansion)
@@ -282,18 +303,36 @@ int main() {
                 cout << "purple filter applied successfully!\n";
                 break;
             }
-            case 13: { // Filter 13: Merge Filter
-                while (!load_Image(currentImage, currentFilename)) {
-                    cout << "Please try loading a valid image file.\n";
+            case 13: {
+                // Filter 13: Merge Filter
+                Image* second_image = nullptr;
+                string sec_img;
+                while (true) {
+                    try {
+                        cout << "Enter second image name: ";
+                        cin >> sec_img;
+                        second_image = new Image(sec_img);
+                        cout << "Second loaded successfully!\n";
+                        break;
+                    }
+                    catch (const invalid_argument& e) {
+                        cout << "Error: " << e.what() << "\nPlease try again.\n\n";
+                    }
                 }
                 cout << "Select merge method: \n(1) Merge with resize\n (2) Merge with crop\n choice: ";
-                int chc;
-                cin >> chc;
-                if (chc == 1) {
-                    merge_with_resize(*currentImage, *currentImage);
+                int sub;
+                cin >> sub;
+                while (cin.fail() || sub != 1 && sub != 2) {
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    cout << "Invalid choice! Please enter 1 or 2\n";
+                    cin >> sub;
+                }
+                if (sub == 1) {
+                    merge_with_resize(*currentImage, *second_image);
                 }
                 else {
-                    merge_with_crop(*currentImage, *currentImage);
+                    merge_with_crop(*currentImage, *second_image);
                 }
                 modified = true;
                 cout << "Merge filter applied successfully!\n";
@@ -335,7 +374,7 @@ int main() {
                 return 0;
             }
             default:
-                cout << "Invalid option! Please select between 0 and 10.\n";
+                cout << "Invalid option! Please select between 0 and 18.\n";
                 break;
         }
     }
@@ -426,7 +465,7 @@ void blur_image(Image& img){
         for(int j=1; j<img.width-1;j++)
         {
             for(int k=0;k<3;k++)
-            {    
+            {
                 img2(j,i,k)=((img(j,i,k))+img(j+1,i,k)+img(j+1,i+1,k)+img(j+1,i-1,k)+img(j-1,i,k)+img(j-1,i+1,k)+img(j-1,i-1,k)+img(j,i-1,k)+img(j,i+1,k))/9;
                 //img2(j,i,k)=((int)(img(j,i,k))+img(j+1,i,k)+img(j+1,i+1,k)+img(j+1,i-1,k)+img(j-1,i,k)+img(j-1,i+1,k)+img(j-1,i-1,k)+img(j,i-1,k)+img(j,i+1,k))/9;
                 //or int w=img(j+1,i,k)+img(j+1,i+1,k)+img(j+1,i-1,k)+img(j-1,i,k)+img(j-1,i+1,k)+img(j-1,i-1,k)+img(j,i-1,k)+img(j,i+1,k))/9;
@@ -501,19 +540,21 @@ void image_information(Image &image, string file) {
 
 
 
-void dark_light(Image& image) {
-    cout << "Do you want to lighten the image? (yes/no): ";
-    string option;
-    cin >> option;
+void dark_light(Image& image,char &val) {
+    cout << "Choose (d) for dark (l) for light: ";
+    cin >> val;
     for (int i = 0; i < image.width; i++) {
         for (int j = 0; j < image.height; j++) {
             for (int k = 0; k < 3; k++) {
-                if (option == "yes" || option == "Yes") {
+                if (val == 'l') {
                     int val = 1.5 * image(i, j, k);
                     image(i, j, k) = min(255, val);
-                } else {
+                } else if (val == 'd') {
                     int val = 0.5 * image(i, j, k);
                     image(i, j, k) = image(i, j, k) - val;
+                }
+                else {
+                    break;
                 }
             }
         }
@@ -697,14 +738,13 @@ void resize_for_merge(Image &img, int newh, int neww){
 }
 
 void merge_with_resize(Image &image1, Image &image2) {
-    merge_flag = true;
     int max_h = max(image1.height,image2.height);
     int max_w = max(image1.width,image2.width);
     Image merged_img(max_w, max_h);
     if (image1.height != max_h || image1.width != max_w) {
         resize_for_merge(image1, max_h, max_w);
     }
-    else if (image2.height != max_h || image2.width != max_w) {
+    if (image2.height != max_h || image2.width != max_w) {
         resize_for_merge(image2, max_h, max_w);
     }
     for (int i = 0; i < max_w; i++) {
@@ -714,10 +754,11 @@ void merge_with_resize(Image &image1, Image &image2) {
             }
         }
     }
+    image1 = merged_img;
+    image2 = merged_img;
 }
 
 void merge_with_crop(Image &image1, Image &image2) {
-    merge_flag = true;
     int min_h = min(image1.height,image2.height);
     int min_w = min(image1.width,image2.width);
     Image merged_img(min_w, min_h);
@@ -728,6 +769,8 @@ void merge_with_crop(Image &image1, Image &image2) {
             }
         }
     }
+    image1 = merged_img;
+    image2 = merged_img;
 }
 
 void sunlight(Image &image) {

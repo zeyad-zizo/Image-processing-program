@@ -193,6 +193,12 @@ int main() {
                 cout << "Select Grayscale Method:\n(1) Luminance\n(2) Average\nChoice: ";
                 int sub;
                 cin >> sub;
+                while (cin.fail() || sub != 1 && sub != 2) {
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    cout << "Invalid choice! Please enter 1 or 2\n";
+                    cin >> sub;
+                }
                 if (sub == 1) grayscale_luminance(*currentImage);
                 else grayscale_average(*currentImage);
                 modified = true;
@@ -232,6 +238,12 @@ int main() {
                 cout << "Select Flip direction:\n(1) Horizontal\n(2) Vertical\nChoice: ";
                 int sub;
                 cin >> sub;
+                while (cin.fail() || sub != 1 && sub != 2) {
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    cout << "Invalid choice! Please enter 1 or 2\n";
+                    cin >> sub;
+                }
                 if (sub == 1) horizontal_flip(*currentImage);
                 else vertical_flip(*currentImage);
                 modified = true;
@@ -297,9 +309,15 @@ int main() {
                     cout << "Please try loading a valid image file.\n";
                 }
                 cout << "Select merge method: \n(1) Merge with resize\n (2) Merge with crop\n choice: ";
-                int chc;
-                cin >> chc;
-                if (chc == 1) {
+                int sub;
+                cin >> sub;
+                while (cin.fail() || sub != 1 && sub != 2) {
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    cout << "Invalid choice! Please enter 1 or 2\n";
+                    cin >> sub;
+                }
+                if (sub == 1) {
                     merge_with_resize(*currentImage, *currentImage);
                 }
                 else {
