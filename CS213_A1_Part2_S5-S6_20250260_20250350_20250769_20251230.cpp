@@ -3,7 +3,7 @@ section: S5, S6
 Name: Zeyad Mohamed Abdelaziz Abdelaal | ID: 20250260 | made filters: 1,5,9,13
 Name: Abdelrahman Ahmed Morsy Kamel    | ID: 20250350 | made filters: 2,6,10,14
 Name: Youssef Sameh Abdelsamad tawfiq  | ID: 20250769 | made filters: 3,7,11,15
-Name: Abdelrahman Adel Abdeletawab Ali | ID: 20251230 | made filters:4,8,12,16
+Name: Abdelrahman Adel Abdeletawab Ali | ID: 20251230 | made filters: 4,8,12,16
  */
 #include <iostream>
 #include "Image_Class.h"
@@ -42,7 +42,6 @@ void rotate_filter(Image &image,bool &applied);
 void image_information(Image &image, string file);
 void filters_menu();
 
-bool merge_flag = false;
 // Helper function to check if file extension is valid
 bool is_valid_extension(const string &filename) {
     string ext = "";
@@ -156,7 +155,7 @@ void filters_menu() {
     cout << "(13) Filter 13: Sunlight Filter\n";
     cout<<  "(14) Filter 14: Old Den Den Mushi (televisions)\n";
     cout<<  "(15) Filter 15: Blur Image\n";
-    cout<<  "(16) Filter 16: Infrare Image\n";
+    cout<<  "(16) Filter 16: Infrared Image\n";
     cout << "(17) Save the image\n";
     cout << "(18) Exit\n";
     cout << "==============================================\n";
@@ -222,18 +221,18 @@ int main() {
                 break;
             }
             case 4: { // Filter 4: Frame (Placeholder / Expansion)
-                cout << "Filter 4 (Frame) is selected.\n";
-                cout<<"pls enter :1 for simple frame\n"<< "pls enter :2 for fancy frame\n";
-                int l; cin>>l;
-                if(l==1)
+                cout<<"Select Frame Type: \n(1) Simple Frame \n(2) Fancy Frame\nChoice: ";
+                int l;
+                cin >> l;
+                if(l == 1)
                 {
                     simpleframe(*currentImage);
-                      cout << "Filter 4 (simpl Frame) applied successfully!\n";
+                      cout << "Adding frame filter applied successfully!\n";
                 }
                 else if(l==2)
                 {
                     fancyframe(*currentImage);
-                    cout << "Filter 4 (fancy Frame) applied successfully!\n";
+                    cout << "Adding frame filter applied successfully!\n";
                 }
                 modified = true;
                 break;
@@ -261,30 +260,35 @@ int main() {
                 cout << "Rotate Image filter applied successfully!\n";
                 break;
             }
-            case 7: { // Filter 7: Darken and Lighten Image
+            case 7: {
+                // Filter 7: Darken and Lighten Image
+                cout << "Select lightness mode: \n(d) Dark \n(l) Light\nchoice: ";
                 char val;
-                dark_light(*currentImage , val);
+                cin >> val;
+                while (cin.fail() || val != 'd' && val != 'l') {
+                    cout << "invalid input! Please enter d or l\n";
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    cin >> val;
+                }
                 if (val=='d') {
+                    dark_light(*currentImage,val);
                     cout << "Dark Light filter applied successfully!\n";
                 }
                 else if (val=='l') {
+                    dark_light(*currentImage,val);
                     cout << "Light filter applied successfully!\n";
-                }
-                else {
-                    cout << "invalid input! Please try again.\n";
                 }
                 modified = true;
                 break;
             }
             case 8: { // Filter 8: Resizing Images (Placeholder / Expansion)
-                cout << "Filter 8 (Resizing) is selected.\n";
                 resize_image(*currentImage);
                 modified = true;
                 cout << "Resize Image filter applied successfully!\n";
                 break;
             }
-            case 9: {
-                // Filter 9: Merge Filter
+            case 9: {// Filter 9: Merge Filter
                 Image* second_image = nullptr;
                 string sec_img;
                 while (true) {
@@ -292,7 +296,7 @@ int main() {
                         cout << "Enter second image name: ";
                         cin >> sec_img;
                         second_image = new Image(sec_img);
-                        cout << "Second loaded successfully!\n";
+                        cout << "Second image loaded successfully!\n";
                         break;
                     }
                     catch (const invalid_argument& e) {
@@ -330,17 +334,12 @@ int main() {
                 cout << "Crop Image filter applied successfully!\n";
                 break;
             }
-            case 12:
+            case 12: // Filter 12: Purple Filter
             {
-                cout<<"Blur Images selected successfully! \n";
-                blur_image(*currentImage);
-                blur_image(*currentImage);
-                blur_image(*currentImage);
-                blur_image(*currentImage);
-                blur_image(*currentImage);
-                blur_image(*currentImage);
-                modified =true;
-                break;
+                purple_filter(*currentImage);
+                modified = true;
+                cout << "purple filter applied successfully!\n";
+                break;   
             }
             case 13: { // Filter 13: Sunlight Filter
                 sunlight(*currentImage);
@@ -355,15 +354,18 @@ int main() {
                 break;
             }
 
-            case 15: { // Filter 15: Purple Filter (Wano Night)
-                purple_filter(*currentImage);
-                modified = true;
-                cout << "purple filter applied successfully!\n";
+            case 15: { // Filter 15: Blur Filter
+                blur_image(*currentImage);
+                blur_image(*currentImage);
+                blur_image(*currentImage);
+                blur_image(*currentImage);
+                blur_image(*currentImage);
+                blur_image(*currentImage);
+                modified =true;
                 break;
             }
             case 16:
             {
-                cout<< "Infrared filter selected successfully!\n";
                 infrared(*currentImage);
                 modified = true;
                 break;
