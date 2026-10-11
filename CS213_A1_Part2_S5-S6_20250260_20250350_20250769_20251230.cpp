@@ -128,6 +128,10 @@ void check_and_save_prompt(Image &image, string &currentFilename, bool &modified
         cout << "You have unsaved changes! Do you want to save before proceeding? (y/n): ";
         char choice;
         cin >> choice;
+        while (tolower(choice) != 'y' && tolower(choice) != 'n') {
+            cout << "Invalid choice! Please enter 'y' for yes or 'n' for no: ";
+            cin >> choice;
+        }
         if (choice == 'y' || choice == 'Y') {
             save_image_work_flow(image, currentFilename, modified);
         }
@@ -145,12 +149,12 @@ void filters_menu() {
     cout << "(6)  Filter 6:  Rotate Image\n";
     cout << "(7)  Filter 7:  Darken and Lighten Image\n";
     cout << "(8)  Filter 8:  Resizing Images\n";
-    cout << "(9)  Filter 9:  Detect Image Edges\n";
-    cout<<  "(10) Filter 10: Old Den Den Mushi (televisions)\n";
+    cout << "(9)  Filter 9:  Merge Filter\n";
+    cout << "(10) Filter 10: Detect Image Edges\n";
     cout << "(11) Filter 11: Crop Image\n";
     cout << "(12) Filter 12: Purple Filter (Wano Night)\n";
-    cout << "(13) Filter 13: Merge Filter\n";
-    cout << "(14) Filter 14: Sunlight Filter\n";
+    cout << "(13) Filter 13: Sunlight Filter\n";
+    cout<<  "(14) Filter 14: Old Den Den Mushi (televisions)\n";
     cout<<  "(15) Filter 15: Blur Image\n";
     cout<<  "(16) Filter 16: Infrare Image\n";
     cout << "(17) Save the image\n";
@@ -279,32 +283,8 @@ int main() {
                 cout << "Resize Image filter applied successfully!\n";
                 break;
             }
-            case 9: {// Filter 9: Detect Image Edge
-                detect_imageedges(*currentImage);
-                cout<<"Detect Image Edges filter applied successfully!\n";
-                modified = true;
-                break;
-            }
-            case 10: { // Filter 10: Old Den Den Mushi (televisions)
-                old_tv(*currentImage);
-                cout<<"Old Den Den Mushi (televisions) filter applied successfully!\n";
-                modified = true;
-                break;
-            }
-            case 11: { // Filter 11: Crop Image
-                crop_image(*currentImage);
-                modified = true ;
-                cout << "Crop Image filter applied successfully!\n";
-                break;
-            }
-            case 12: { // Filter 12: Purple Filter (Wano Night)
-                purple_filter(*currentImage);
-                modified = true;
-                cout << "purple filter applied successfully!\n";
-                break;
-            }
-            case 13: {
-                // Filter 13: Merge Filter
+            case 9: {
+                // Filter 9: Merge Filter
                 Image* second_image = nullptr;
                 string sec_img;
                 while (true) {
@@ -338,13 +318,19 @@ int main() {
                 cout << "Merge filter applied successfully!\n";
                 break;
             }
-            case 14: { // Filter 14: Sunlight Filter
-                sunlight(*currentImage);
+            case 10: {// Filter 10: Detect Image Edge
+                detect_imageedges(*currentImage);
+                cout<<"Detect Image Edges filter applied successfully!\n";
                 modified = true;
-                cout << "Sunlight Filter appliedd successfully!\n";
                 break;
             }
-            case 15:
+            case 11: { // Filter 11: Crop Image
+                crop_image(*currentImage);
+                modified = true ;
+                cout << "Crop Image filter applied successfully!\n";
+                break;
+            }
+            case 12:
             {
                 cout<<"Blur Images selected successfully! \n";
                 blur_image(*currentImage);
@@ -354,6 +340,25 @@ int main() {
                 blur_image(*currentImage);
                 blur_image(*currentImage);
                 modified =true;
+                break;
+            }
+            case 13: { // Filter 13: Sunlight Filter
+                sunlight(*currentImage);
+                modified = true;
+                cout << "Sunlight Filter appliedd successfully!\n";
+                break;
+            }
+            case 14: { // Filter 14: Old Den Den Mushi (televisions)
+                old_tv(*currentImage);
+                cout<<"Old Den Den Mushi (televisions) filter applied successfully!\n";
+                modified = true;
+                break;
+            }
+
+            case 15: { // Filter 15: Purple Filter (Wano Night)
+                purple_filter(*currentImage);
+                modified = true;
+                cout << "purple filter applied successfully!\n";
                 break;
             }
             case 16:
