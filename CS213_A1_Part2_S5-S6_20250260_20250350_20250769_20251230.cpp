@@ -1,9 +1,12 @@
 /*
 section: S5, S6
-Name: Zeyad Mohamed Abdelaziz Abdelaal | ID: 20250260 | made filters: 1,5,9,13
-Name: Abdelrahman Ahmed Morsy Kamel    | ID: 20250350 | made filters: 2,6,10,14
-Name: Youssef Sameh Abdelsamad tawfiq  | ID: 20250769 | made filters: 3,7,11,15
-Name: Abdelrahman Adel Abdeletawab Ali | ID: 20251230 | made filters: 4,8,12,16
+Name: Zeyad Mohamed Abdelaziz Abdelaal | ID: 20250260 | made filters: 1,5,9,13  (contributed to the menu)
+Name: Abdelrahman Ahmed Morsy Kamel    | ID: 20250350 | made filters: 2,6,10,14 (contributed to the menu)
+Name: Youssef Sameh Abdelsamad tawfiq  | ID: 20250769 | made filters: 3,7,11,15 (contributed to the menu)
+Name: Abdelrahman Adel Abdeletawab Ali | ID: 20251230 | made filters: 4,8,12,16 (contributed to the menu)
+
+Doc Link: https://docs.google.com/document/d/11ZKQoJ-LW8cOws5pU-MXWcy1TQy3zHVS/edit?usp=drivesdk&ouid=115546472637914702850&rtpof=true&sd=true
+Video Link: https://drive.google.com/file/d/1qIZ6VnTXLdI-5rjDKNl4C5I26UHWJdV0/view?usp=drivesdk
  */
 #include <iostream>
 #include "Image_Class.h"
@@ -19,6 +22,7 @@ void resize_for_merge(Image &img, int newh, int neww);
 void merge_with_resize(Image &image1, Image &image2);
 void merge_with_crop(Image &image1, Image &image2) ;
 void sunlight(Image &image);
+
 // p1 Functions Prototype by abdo
 bool choiceframe(Image& img);
 void simpleframe(Image& img); //filter 4
@@ -42,6 +46,7 @@ void rotate_filter(Image &image,bool &applied);
 void image_information(Image &image, string file);
 void filters_menu();
 
+
 // Helper function to check if file extension is valid
 bool is_valid_extension(const string &filename) {
     string ext = "";
@@ -56,7 +61,7 @@ bool is_valid_extension(const string &filename) {
 // Function to handle loading an image
 bool load_Image(Image *&image, string &currentFilename) {
     string filename;
-    cout<<"pls Enter image name: ";
+    cout<<"Please, enter image name: ";
     cin >> filename;
     if (!filesystem::exists(filename) || !filesystem::is_regular_file(filename)) {
         cout << "Error: File '" << filename << "' does not exist!\n";
@@ -83,18 +88,18 @@ bool load_Image(Image *&image, string &currentFilename) {
 
 // Function to handle saving an image
 void save_image_work_flow(Image &image, string &currentFilename, bool &modified) {
-    char choice;
+    string choice;
     cout << "Do you want to save in the same file (" << currentFilename << ")? (y/n): ";
     cin >> choice;
 
     // 1. Validate choice input
-    while (tolower(choice) != 'y' && tolower(choice) != 'n') {
-        cout << "Invalid choice! Please enter 'y' for yes or 'n' for no: ";
-        cin >> choice;
+    while (choice != "y" && choice != "n") {
+            cout << "Invalid choice! Please enter 'y' for yes or 'n' for no: ";
+            getline(cin, choice);
     }
     string saveFilename = currentFilename;
     // 2. Handle new filename prompt
-    if (tolower(choice) == 'n') {
+    if (choice == "n") {
         cout << "Enter new filename (with extension .jpg, .bmp, .png, .tga): ";
         cin >> saveFilename;
 
@@ -209,7 +214,7 @@ int main() {
             }
             case 3: { // Filter 3: Invert Image
                 invert_image(*currentImage);
-                modified = true; 
+                modified = true;
                 cout << "Invert filter applied successfully!\n";
                 break;
             }
@@ -222,7 +227,6 @@ int main() {
                 cout << "Select Flip direction:\n(1) Horizontal\n(2) Vertical\nChoice: ";
                 int sub;
                 cin >> sub;
-
                 while (cin.fail() || sub != 1 && sub != 2) {
                     cin.clear();
                     cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -321,7 +325,7 @@ int main() {
                 purple_filter(*currentImage);
                 modified = true;
                 cout << "purple filter applied successfully!\n";
-                break;   
+                break;
             }
             case 13: { // Filter 13: Sunlight Filter
                 sunlight(*currentImage);
@@ -343,14 +347,14 @@ int main() {
                 blur_image(*currentImage);
                 blur_image(*currentImage);
                 blur_image(*currentImage);
-                cout<<"Filter 15: Blur Filter applied successfly";
+                cout<<"Blur filter applied successfully!\n";
                 modified =true;
                 break;
             }
             case 16:
             {
                 infrared(*currentImage);
-                cout<<"Filter 16:ifrared Filter applied successfly";
+                cout<<"Infrared filter applied successfully!\n";
                 modified = true;
                 break;
             }
@@ -386,7 +390,7 @@ bool choiceframe(Image& img)
         return true;
     }
     else{
-        cout<<"pls Enter the correct choice 1 or 2 only";
+        cout<<"please, enter the correct choice 1 or 2 only";
         return choiceframe(img);
     }
 }
@@ -420,34 +424,13 @@ void simpleframe(Image& img) //filter 4
 }
 
 void  fancyframe(Image& img)//filter 4 p2
-{ //outer logic
+{
     cout<<"Enter the color of the outer frame in RGB format (0-255):\n";
     int r1, g1, b1;
     cin >> r1 >> g1 >> b1;
-    while(true)
-    {
-    if(r1<0 or g1<0 or b1<0 or r1>255 or g1>255 or b1>255)
-    {
-    cout<<"Enter the color of the outer frame in RGB format (0-255):\n";
-    cin >> r1 >> g1 >> b1;
-    }
-    else 
-    break;
-    }
-    //inner logic
     cout<<"Enter the color of the inner frame in RGB format (0-255):\n";
     int r2, g2, b2;
     cin >> r2 >> g2 >> b2;
-    while(true)
-    {
-    if(r2<0 or g2<0 or b2<0 or r2>255 or g2>255 or b2>255)
-    {
-    cout<<"Enter the color of the inner frame in RGB format (0-255):\n";
-    cin >> r2 >> g2 >> b2;
-    }
-    else 
-    break;
-    }
     int a=img.width;
     int b=img.height;
     int u=((a+b)/2)*1/5;
@@ -491,7 +474,7 @@ void blur_image(Image& img){
     Image img2(img.width,img.height);
     for(int i=1; i<img.height-1;i++)
     {
-        for(int j=1; j<img.width-1;j++) 
+        for(int j=1; j<img.width-1;j++)
         {
             for(int k=0;k<3;k++)
             {
@@ -513,14 +496,14 @@ void resize_image(Image& img)
     //
     while(true)
     {
-    if(newh<=0 || neww<=0)
+    if(newh==0 || neww==0)
     {
     cout<<"pls Enter width and height again  : ";
     cin>>newh>>neww;
     }
     else
     break;
-    } 
+    }
     //
     float hp=img.height*1.0/newh;
     float wp=img.width*1.0/neww;
@@ -582,8 +565,6 @@ void image_information(Image &image, string file) {
 
 
 void dark_light(Image& image,char &val) {
-    cout << "Choose (d) for dark (l) for light: ";
-    cin >> val;
     for (int i = 0; i < image.width; i++) {
         for (int j = 0; j < image.height; j++) {
             for (int k = 0; k < 3; k++) {
@@ -612,28 +593,46 @@ void invert_image(Image& image) {
     }
 }
 
- void crop_image(Image &image) {
-     int x , y , w , h;
-     cout << "Entar Starting Point X and Y" << endl;
-     cin >> x >> y;
-     cout << "Enter width and height (W H): "<< endl;
-     cin >> w >> h;
-     while (x < 0 || y < 0 || w <= 0 || h <= 0 || (x + w) > image.width || (y + h) > image.height) {
-         cout << "Invalid boundaries! Please enter valid (x y width height) within image size ("
-              << image.width << "x" << image.height << "): ";
-         cin >> x >> y >> w >> h;
-     }
-     Image cropped(w, h);
-     for (int i = 0; i < w; i++) {
-         for (int j = 0; j < h; j++) {
-             for (int k = 0; k < 3; k++) {
-                 cropped(i, j, k) = image(x + i, y + j, k);
+void crop_image(Image &image) {
+    int x, y, w, h;
+    cout << "Enter Starting Point X and Y:\n";
+    while (!(cin >> x >> y)) {
+        cout << "Invalid input! Please enter numbers only for X and Y: ";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
 
-             }
-         }
-     }
-     image = cropped;
- }
+
+    cout << "Enter width and height (W H):\n";
+    while (!(cin >> w >> h)) {
+        cout << "Invalid input! Please enter numbers only for Width and Height: ";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+
+
+    while (x < 0 || y < 0 || w <= 0 || h <= 0 || (x + w) > image.width || (y + h) > image.height) {
+        cout << "Invalid boundaries! Please enter valid (x y width height) within image size ("
+             << image.width << "x" << image.height << "): ";
+        cin >> x >> y >> w >> h;
+        while (!(cin >> x >> y >> w >> h)) {
+            cout << "Invalid input! Please enter numbers only: ";
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        }
+    }
+
+    Image cropped(w, h);
+    for (int i = 0; i < w; i++) {
+        for (int j = 0; j < h; j++) {
+            for (int k = 0; k < 3; k++) {
+                cropped(i, j, k) = image(x + i, y + j, k);
+
+            }
+        }
+    }
+    image = cropped;
+}
 
 
 void purple_filter(Image &image){
