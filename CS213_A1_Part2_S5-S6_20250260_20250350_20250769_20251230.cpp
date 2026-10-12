@@ -43,6 +43,7 @@ void rotate_filter(Image &image,bool &applied);
 void image_information(Image &image, string file);
 void filters_menu();
 
+
 // Helper function to check if file extension is valid
 bool is_valid_extension(const string &filename) {
     string ext = "";
@@ -57,7 +58,7 @@ bool is_valid_extension(const string &filename) {
 // Function to handle loading an image
 bool load_Image(Image *&image, string &currentFilename) {
     string filename;
-    cout<<"Pleas, enter image name: ";
+    cout<<"Please, enter image name: ";
     cin >> filename;
     if (!filesystem::exists(filename) || !filesystem::is_regular_file(filename)) {
         cout << "Error: File '" << filename << "' does not exist!\n";
@@ -89,7 +90,7 @@ void save_image_work_flow(Image &image, string &currentFilename, bool &modified)
     cin >> choice;
 
     // 1. Validate choice input
-    while (choice != "y" && choice != "n") {////////////////////////////////////////////////////////////////////////////////////////
+    while (choice != "y" && choice != "n") {
             cout << "Invalid choice! Please enter 'y' for yes or 'n' for no: ";
             getline(cin, choice);
     }
@@ -343,12 +344,14 @@ int main() {
                 blur_image(*currentImage);
                 blur_image(*currentImage);
                 blur_image(*currentImage);
+                cout<<"Blur filter applied successfully!\n";
                 modified =true;
                 break;
             }
             case 16:
             {
                 infrared(*currentImage);
+                cout<<"Infrared filter applied successfully!\n";
                 modified = true;
                 break;
             }
