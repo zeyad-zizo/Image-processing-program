@@ -57,7 +57,7 @@ bool is_valid_extension(const string &filename) {
 // Function to handle loading an image
 bool load_Image(Image *&image, string &currentFilename) {
     string filename;
-    cout<<"pls Enter image name: ";
+    cout<<"Pleas, enter image name: ";
     cin >> filename;
     if (!filesystem::exists(filename) || !filesystem::is_regular_file(filename)) {
         cout << "Error: File '" << filename << "' does not exist!\n";
@@ -84,18 +84,18 @@ bool load_Image(Image *&image, string &currentFilename) {
 
 // Function to handle saving an image
 void save_image_work_flow(Image &image, string &currentFilename, bool &modified) {
-    char choice;
+    string choice;
     cout << "Do you want to save in the same file (" << currentFilename << ")? (y/n): ";
     cin >> choice;
 
     // 1. Validate choice input
-    while (tolower(choice) != 'y' && tolower(choice) != 'n') {
-        cout << "Invalid choice! Please enter 'y' for yes or 'n' for no: ";
-        cin >> choice;
+    while (choice != "y" && choice != "n") {////////////////////////////////////////////////////////////////////////////////////////
+            cout << "Invalid choice! Please enter 'y' for yes or 'n' for no: ";
+            getline(cin, choice);
     }
     string saveFilename = currentFilename;
     // 2. Handle new filename prompt
-    if (tolower(choice) == 'n') {
+    if (choice == "n") {
         cout << "Enter new filename (with extension .jpg, .bmp, .png, .tga): ";
         cin >> saveFilename;
 
@@ -321,7 +321,7 @@ int main() {
                 purple_filter(*currentImage);
                 modified = true;
                 cout << "purple filter applied successfully!\n";
-                break;   
+                break;
             }
             case 13: { // Filter 13: Sunlight Filter
                 sunlight(*currentImage);
@@ -384,7 +384,7 @@ bool choiceframe(Image& img)
         return true;
     }
     else{
-        cout<<"pls Enter the correct choice 1 or 2 only";
+        cout<<"please, enter the correct choice 1 or 2 only";
         return choiceframe(img);
     }
 }
@@ -497,7 +497,7 @@ void resize_image(Image& img)
     }
     else
     break;
-    } 
+    }
     //
     float hp=img.height*1.0/newh;
     float wp=img.width*1.0/neww;
@@ -559,8 +559,6 @@ void image_information(Image &image, string file) {
 
 
 void dark_light(Image& image,char &val) {
-    cout << "Choose (d) for dark (l) for light: ";
-    cin >> val;
     for (int i = 0; i < image.width; i++) {
         for (int j = 0; j < image.height; j++) {
             for (int k = 0; k < 3; k++) {
