@@ -1,9 +1,9 @@
 /*
 section: S5, S6
-Name: Zeyad Mohamed Abdelaziz Abdelaal | ID: 20250260 | made filters: 1,5,9,13  (contributed to the menu)
-Name: Abdelrahman Ahmed Morsy Kamel    | ID: 20250350 | made filters: 2,6,10,14 (contributed to the menu)
-Name: Youssef Sameh Abdelsamad tawfiq  | ID: 20250769 | made filters: 3,7,11,15 (contributed to the menu)
-Name: Abdelrahman Adel Abdeletawab Ali | ID: 20251230 | made filters: 4,8,12,16 (contributed to the menu)
+Name: Zeyad Mohamed Abdelaziz Abdelaal | ID: 20250260 | made filters: 1,5,9,13
+Name: Abdelrahman Ahmed Morsy Kamel    | ID: 20250350 | made filters: 2,6,10,14
+Name: Youssef Sameh Abdelsamad tawfiq  | ID: 20250769 | made filters: 3,7,11,15
+Name: Abdelrahman Adel Abdeletawab Ali | ID: 20251230 | made filters: 4,8,12,16
  */
 #include <iostream>
 #include "Image_Class.h"
@@ -43,7 +43,6 @@ void rotate_filter(Image &image,bool &applied);
 void image_information(Image &image, string file);
 void filters_menu();
 
-
 // Helper function to check if file extension is valid
 bool is_valid_extension(const string &filename) {
     string ext = "";
@@ -58,7 +57,7 @@ bool is_valid_extension(const string &filename) {
 // Function to handle loading an image
 bool load_Image(Image *&image, string &currentFilename) {
     string filename;
-    cout<<"Please, enter image name: ";
+    cout<<"Pleas, enter image name: ";
     cin >> filename;
     if (!filesystem::exists(filename) || !filesystem::is_regular_file(filename)) {
         cout << "Error: File '" << filename << "' does not exist!\n";
@@ -90,7 +89,7 @@ void save_image_work_flow(Image &image, string &currentFilename, bool &modified)
     cin >> choice;
 
     // 1. Validate choice input
-    while (choice != "y" && choice != "n") {
+    while (choice != "y" && choice != "n") {////////////////////////////////////////////////////////////////////////////////////////
             cout << "Invalid choice! Please enter 'y' for yes or 'n' for no: ";
             getline(cin, choice);
     }
@@ -344,14 +343,12 @@ int main() {
                 blur_image(*currentImage);
                 blur_image(*currentImage);
                 blur_image(*currentImage);
-                cout<<"Blur filter applied successfully!\n";
                 modified =true;
                 break;
             }
             case 16:
             {
                 infrared(*currentImage);
-                cout<<"Infrared filter applied successfully!\n";
                 modified = true;
                 break;
             }
@@ -591,16 +588,34 @@ void invert_image(Image& image) {
 }
 
  void crop_image(Image &image) {
-     int x , y , w , h;
-     cout << "Entar Starting Point X and Y" << endl;
-     cin >> x >> y;
-     cout << "Enter width and height (W H): "<< endl;
-     cin >> w >> h;
+    int x, y, w, h;
+    cout << "Enter Starting Point X and Y:\n";
+    while (!(cin >> x >> y)) {
+        cout << "Invalid input! Please enter numbers only for X and Y: ";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+
+
+    cout << "Enter width and height (W H):\n";
+    while (!(cin >> w >> h)) {
+        cout << "Invalid input! Please enter numbers only for Width and Height: ";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+
+
      while (x < 0 || y < 0 || w <= 0 || h <= 0 || (x + w) > image.width || (y + h) > image.height) {
          cout << "Invalid boundaries! Please enter valid (x y width height) within image size ("
               << image.width << "x" << image.height << "): ";
          cin >> x >> y >> w >> h;
+         while (!(cin >> x >> y >> w >> h)) {
+             cout << "Invalid input! Please enter numbers only: ";
+             cin.clear();
+             cin.ignore(numeric_limits<streamsize>::max(), '\n');
+         }
      }
+
      Image cropped(w, h);
      for (int i = 0; i < w; i++) {
          for (int j = 0; j < h; j++) {
