@@ -21,6 +21,7 @@ void merge_with_crop(Image &image1, Image &image2) ;
 void sunlight(Image &image);
 
 // p1 Functions Prototype by abdo
+bool choiceframe(Image& img);
 void simpleframe(Image& img); //filter 4
 void fancyframe(Image& img);  //filter 4
 void resize_image(Image& img); //filter 8
@@ -56,15 +57,8 @@ bool is_valid_extension(const string &filename) {
 // Function to handle loading an image
 bool load_Image(Image *&image, string &currentFilename) {
     string filename;
-    if (merge_flag == true) {
-        cout << "Enter 2nd image name: ";
-    }
-    // I want to enter the 2nd image name and handle the 2 image names so as I can merge them !!!!!
-    else {
-        cout << "Enter the image name: ";
-    }
+    cout<<"pls Enter image name: ";
     cin >> filename;
-
     if (!filesystem::exists(filename) || !filesystem::is_regular_file(filename)) {
         cout << "Error: File '" << filename << "' does not exist!\n";
         return false;
@@ -222,19 +216,7 @@ int main() {
             }
             case 4: { // Filter 4: Frame (Placeholder / Expansion)
                 cout<<"Select Frame Type: \n(1) Simple Frame \n(2) Fancy Frame\nChoice: ";
-                int l;
-                cin >> l;
-                if(l == 1)
-                {
-                    simpleframe(*currentImage);
-                      cout << "Adding frame filter applied successfully!\n";
-                }
-                else if(l==2)
-                {
-                    fancyframe(*currentImage);
-                    cout << "Adding frame filter applied successfully!\n";
-                }
-                modified = true;
+                modified = choiceframe(*currentImage);
                 break;
             }
             case 5: { // Filter 5: Flip Image
@@ -388,7 +370,24 @@ int main() {
 
     return 0;
 }
-
+bool choiceframe(Image& img)
+{
+    int l;  cin>>l;
+    if(l==1)
+    {
+        simpleframe(img);
+        return true;
+    }
+    else if(l==2)
+    {
+        fancyframe(img);
+        return true;
+    }
+    else{
+        cout<<"pls Enter the correct choice 1 or 2 only";
+        return choiceframe(img);
+    }
+}
 // ---------------- Filter Implementations ----------------
 void simpleframe(Image& img) //filter 4
 {
@@ -485,9 +484,21 @@ void blur_image(Image& img){
 //add another frame
 void resize_image(Image& img)
     {
-    cout<<"Enter the new height and width of the image";
+    cout<<"Enter the new height and width of the image: ";
     int newh,neww;
     cin>>newh>>neww;
+    //
+    while(true)
+    {
+    if(newh==0 || neww==0)
+    {
+    cout<<"pls Enter width and height again  : ";
+    cin>>newh>>neww;
+    }
+    else
+    break;
+    } 
+    //
     float hp=img.height*1.0/newh;
     float wp=img.width*1.0/neww;
     Image img2(neww,newh);
